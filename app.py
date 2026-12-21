@@ -13,103 +13,35 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-from screener_app_legacy import render_reference_guide
+from screener_app_legacy import (
+    DEFAULT_FACTOR_WEIGHTS,
+    QUALITY_THRESHOLDS,
+    ROE_PRIMARY_SECTORS,
+    SECTOR_FACTOR_WEIGHTS,
+    SECTOR_QUALITY_THRESHOLDS,
+    SLOAN_ACCRUALS_THRESHOLD,
+    render_reference_guide,
+)
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # Constants / helpers (mirrors the S&P 500 dashboard look & feel)
 # ═══════════════════════════════════════════════════════════════════════════════
-SLOAN_ACCRUALS_THRESHOLD = 0.08
-
-ROE_PRIMARY_SECTORS = {"Financials"}
-
-QUALITY_THRESHOLDS = {
-    "roic_min": 8.0,
-    "int_coverage_min": 3.0,
-    "op_margin_min": 5.0,
-}
-
-SECTOR_QUALITY_THRESHOLDS = {
-    "Information Technology": {"roic_min": 12.0, "int_coverage_min": 5.0, "op_margin_min": 15.0},
-    "Communication Services": {"roic_min":  8.0, "int_coverage_min": 3.0, "op_margin_min": 12.0},
-    "Consumer Discretionary": {"roic_min":  8.0, "int_coverage_min": 3.0, "op_margin_min":  8.0},
-    "Consumer Staples":       {"roic_min":  8.0, "int_coverage_min": 4.0, "op_margin_min":  6.0},
-    "Energy":                 {"roic_min":  6.0, "int_coverage_min": 3.0, "op_margin_min": 10.0},
-    "Oil, Gas & Consumable Fuels": {"roic_min": 6.0, "int_coverage_min": 3.0, "op_margin_min": 10.0},
-    "Financials":             {"roic_min":  8.0, "int_coverage_min": 3.0, "op_margin_min": 15.0},
-    "Health Care":            {"roic_min": 10.0, "int_coverage_min": 5.0, "op_margin_min": 12.0},
-    "Industrials":            {"roic_min":  9.0, "int_coverage_min": 4.0, "op_margin_min":  8.0},
-    "Materials":              {"roic_min":  7.0, "int_coverage_min": 3.0, "op_margin_min":  8.0},
-    "Real Estate":            {"roic_min":  5.0, "int_coverage_min": 2.0, "op_margin_min": 25.0},
-    "Utilities":              {"roic_min":  4.0, "int_coverage_min": 2.0, "op_margin_min": 12.0},
-}
-
-SECTOR_FACTOR_WEIGHTS = {
-    "Information Technology": {
-        "valuation": 0.20, "quality": 0.25, "peg": 0.25,
-        "earn_traj": 0.15, "momentum": 0.15,
-    },
-    "Consumer Discretionary": {
-        "valuation": 0.20, "quality": 0.20, "peg": 0.22,
-        "earn_traj": 0.18, "momentum": 0.20,
-    },
-    "Communication Services": {
-        "valuation": 0.22, "quality": 0.23, "peg": 0.22,
-        "earn_traj": 0.18, "momentum": 0.15,
-    },
-    "Health Care": {
-        "valuation": 0.25, "quality": 0.30, "peg": 0.18,
-        "earn_traj": 0.15, "momentum": 0.12,
-    },
-    "Industrials": {
-        "valuation": 0.25, "quality": 0.28, "peg": 0.18,
-        "earn_traj": 0.17, "momentum": 0.12,
-    },
-    "Consumer Staples": {
-        "valuation": 0.28, "quality": 0.32, "peg": 0.10,
-        "earn_traj": 0.15, "momentum": 0.15,
-    },
-    "Financials": {
-        "valuation": 0.30, "quality": 0.25, "peg": 0.18,
-        "earn_traj": 0.17, "momentum": 0.10,
-    },
-    "Energy": {
-        "valuation": 0.30, "quality": 0.18, "peg": 0.12,
-        "earn_traj": 0.15, "momentum": 0.25,
-    },
-    "Oil, Gas & Consumable Fuels": {
-        "valuation": 0.30, "quality": 0.18, "peg": 0.12,
-        "earn_traj": 0.15, "momentum": 0.25,
-    },
-    "Materials": {
-        "valuation": 0.28, "quality": 0.20, "peg": 0.12,
-        "earn_traj": 0.15, "momentum": 0.25,
-    },
-    "Real Estate": {
-        "valuation": 0.30, "quality": 0.18, "peg": 0.10,
-        "earn_traj": 0.22, "momentum": 0.20,
-    },
-    "Utilities": {
-        "valuation": 0.38, "quality": 0.27, "peg": 0.05,
-        "earn_traj": 0.15, "momentum": 0.15,
-    },
-}
-
-DEFAULT_FACTOR_WEIGHTS = {
-    "valuation": 0.25, "quality": 0.25, "peg": 0.20,
-    "earn_traj": 0.15, "momentum": 0.15,
-}
-
 METRIC_DIRECTION = {
     "Score": "green",
     "Overall Score": "green",
+    "CS Score": "green",
+    "Conviction Score": "green",
     "Quality Score": "green",
-    "Momentum Score": "red",
+    "Piotroski F": "green",
+    "Sloan Ratio": "red",
 }
 
 
 def safe_round(series: pd.Series, decimals=2) -> pd.Series:
-    return pd.to_numeric(series, errors="coerce").round(decimals)
+    return pd.to_numeric(series, errors="coerce").replace(
+        [np.inf, -np.inf], np.nan
+    ).round(decimals)
 
 
 def _hex_to_rgb(hex_color: str):
@@ -203,6 +135,16 @@ def _render_screener_page(scr: pd.DataFrame, title: str, csv_prefix: str):
         st.warning(f"{title} snapshot is not available yet.")
         return
 
+    scr = scr.copy()
+    for column in (
+        "Overall Score", "CS Score", "Conviction Score", "Piotroski F",
+        "Sloan Ratio", "EV/EBITDA", "FCF Yield%", "EV/Sales", "Div Yield%",
+    ):
+        if column not in scr:
+            scr[column] = np.nan
+    if scr["Overall Score"].isna().all() and "Score" in scr:
+        scr["Overall Score"] = scr["Score"]
+
     st.markdown(f"### {title}")
 
     # ── Sidebar filters ────────────────────────────────────────────────────────
@@ -216,8 +158,9 @@ def _render_screener_page(scr: pd.DataFrame, title: str, csv_prefix: str):
         )
         sort_by = st.selectbox(
             "Sort by", [
-                "Sector then Rank", "Overall Score high to low", "Score high to low",
-                "Conviction high to low", "MC% of Index high to low",
+                "Overall Score high to low", "Sector then Rank", "Score high to low",
+                "CS Score high to low", "Conviction high to low",
+                "MC% of Index high to low",
                 "Price low to high", "Price high to low", "Mkt Cap high to low",
                 "PE low to high", "Fwd PE low to high", "PEG low to high",
                 "Quality Score high", "ROIC high to low", "ROE high to low",
@@ -251,8 +194,9 @@ def _render_screener_page(scr: pd.DataFrame, title: str, csv_prefix: str):
 
     sort_map = {
         "Sector then Rank": (["Sector", "Rank"], [True, True]),
-        "Overall Score high to low": (["Score"], [False]),
+        "Overall Score high to low": (["Overall Score"], [False]),
         "Score high to low": (["Score"], [False]),
+        "CS Score high to low": (["CS Score"], [False]),
         "Conviction high to low": (["Conviction Score"], [False]),
         "MC% of Index high to low": (["MC% of Index"], [False]),
         "Price low to high": (["Price (Rs)"], [True]),
@@ -282,8 +226,8 @@ def _render_screener_page(scr: pd.DataFrame, title: str, csv_prefix: str):
         m1.metric("Passing stocks", len(filt))
         m2.metric("Avg Quality", f"{filt['Quality Score'].mean():.2f}")
         m3.metric("Avg Momentum", f"{filt['Momentum Score'].mean():.2f}")
-        m4.metric("Avg Score", f"{filt['Score'].mean():.2f}")
-        best_sector = (filt.groupby("Sector")["Score"].mean().idxmax()
+        m4.metric("Avg Overall Score", f"{filt['Overall Score'].mean():.2f}")
+        best_sector = (filt.groupby("Sector")["Overall Score"].mean().idxmax()
                        if "Sector" in filt.columns else "—")
         m5.metric("Best sector", best_sector)
     else:
@@ -305,18 +249,21 @@ def _render_screener_page(scr: pd.DataFrame, title: str, csv_prefix: str):
     disp["Quality Flag"] = disp.apply(
         lambda r: quality_flag(
             r.get("ROIC%"), r.get("ROE%"), r.get("Int Coverage"),
-            r.get("Op Margin%"), sector=r.get("Sector"),
+            r.get("Op Margin%"), sloan_ratio=r.get("Sloan Ratio"),
+            sector=r.get("Sector"),
         ), axis=1,
     )
 
-    disp["Overall Score"] = safe_round(disp["Score"], 2)
+    disp["Overall Score"] = safe_round(disp["Overall Score"], 2)
 
     ROUND_COLS = [
         "P/E", "Fwd P/E", "PEG", "Earn Traj", "52W Pos%",
         "ROIC%", "ROE%", "Int Coverage", "Op Margin%", "Debt/Eq",
-        "Quality Score", "Momentum Score", "Overall Score",
+        "Quality Score", "Momentum Score", "Skip Mo", "52W Prox",
+        "vs MA200", "Rel Str Nifty", "Overall Score",
         "Ret 1Mo%", "Ret 3Mo%", "Ret 6Mo%", "Trailing Vol%",
-        "Score", "Conviction Score", "MC% of Index",
+        "Score", "CS Score", "Conviction Score", "Piotroski F", "Sloan Ratio",
+        "EV/EBITDA", "FCF Yield%", "EV/Sales", "Div Yield%", "MC% of Index",
         "Rev Growth% (CAGR)", "P/E vs Sector Med",
         "Rev Q1 (1000Cr)", "Rev Q2 (1000Cr)", "Rev Q3 (1000Cr)", "Rev Q4 (1000Cr)",
     ]
@@ -333,10 +280,11 @@ def _render_screener_page(scr: pd.DataFrame, title: str, csv_prefix: str):
         "Overall Score", "P/E", "P/E vs Sector Med", "Fwd P/E",
         "PEG", "PEG Method", "Earn Traj",
         "ROIC%", "ROE%", "Int Coverage", "Op Margin%", "Debt/Eq",
-        "Quality Score", "Quality Flag",
-        "Momentum Score",
+        "Quality Score", "Quality Flag", "Piotroski F", "Sloan Ratio",
+        "EV/EBITDA", "FCF Yield%", "EV/Sales", "Div Yield%",
+        "Momentum Score", "Skip Mo", "52W Prox", "vs MA200", "Rel Str Nifty",
         "Ret 1Mo%", "Ret 3Mo%", "Ret 6Mo%", "Trailing Vol%",
-        "52W Pos%", "Score", "Rank", "Conviction Score",
+        "52W Pos%", "Score", "CS Score", "Rank", "Conviction Score",
         "Rev Growth% (CAGR)",
         "Rev Q1 (1000Cr)", "Rev Q2 (1000Cr)", "Rev Q3 (1000Cr)", "Rev Q4 (1000Cr)",
         "Data Sources",
@@ -346,8 +294,9 @@ def _render_screener_page(scr: pd.DataFrame, title: str, csv_prefix: str):
     # ── Top 10 overall ───────────────────────────────────────────────────────
     if not scr.empty:
         with st.expander("Top 10 overall (across all sectors)", expanded=False):
-            top10 = scr.nlargest(10, "Score").copy()
-            top10_cols = ["Ticker", "Sector", "Score", "Conviction Score",
+            top10 = scr.nlargest(10, "Overall Score").copy()
+            top10_cols = ["Ticker", "Sector", "Overall Score", "Score", "CS Score",
+                          "Conviction Score",
                           "Quality Score", "Momentum Score",
                           "P/E", "PEG", "Earn Traj"]
             top10_cols = [c for c in top10_cols if c in top10.columns]
@@ -471,18 +420,28 @@ def render_ml_page():
     preds = _load_ml_predictions(horizon)
     if not preds.empty:
         latest_date = preds["run_date"].max()
-        latest = (
-            preds[preds["run_date"] == latest_date]
-            .sort_values("predicted_return", ascending=False)
-            .head(20)
-            .copy()
-        )
+        latest_runs = preds[preds["run_date"] == latest_date]
+        if "index" in latest_runs.columns:
+            latest = pd.concat(
+                [
+                    group.nlargest(20, "predicted_return")
+                    for _, group in latest_runs.groupby("index", dropna=False)
+                ],
+                ignore_index=True,
+            )
+        else:
+            latest = latest_runs.nlargest(20, "predicted_return").copy()
         latest["predicted_return"] = pd.to_numeric(latest["predicted_return"], errors="coerce").round(4)
         latest["actual_return"] = pd.to_numeric(latest["actual_return"], errors="coerce").round(4)
         if "nifty50_return" in latest.columns:
             latest["nifty50_return"] = pd.to_numeric(latest["nifty50_return"], errors="coerce").round(4)
         st.markdown(f"#### Top 20 predicted stocks (latest run: {latest_date})")
-        display_cols = [c for c in ["Ticker", "Sector", "Score", "predicted_return", "actual_return", "nifty50_return"] if c in latest.columns]
+        display_cols = [
+            c for c in [
+                "index", "Ticker", "Sector", "Score", "predicted_return",
+                "actual_return", "nifty50_return",
+            ] if c in latest.columns
+        ]
         st.dataframe(latest[display_cols], use_container_width=True, height=420)
 
     port_path = DATA_DIR / "evaluation" / f"ml_portfolio_{horizon}.csv"
@@ -490,17 +449,18 @@ def render_ml_page():
         port = pd.read_csv(port_path)
         if not port.empty and {"cum_portfolio", "cum_benchmark", "cum_active"}.issubset(port.columns):
             st.markdown("#### Cumulative backtest returns")
-            df = port[["run_date", "cum_portfolio", "cum_benchmark", "cum_active"]].melt("run_date")
-            chart = (
-                alt.Chart(df)
-                .mark_line()
-                .encode(
-                    x=alt.X("run_date:T", title="Date"),
-                    y=alt.Y("value:Q", title="Cumulative return (1 = start)"),
-                    color=alt.Color("variable:N", title="Portfolio"),
-                )
-                .properties(height=320)
+            id_cols = ["run_date"] + (["index"] if "index" in port.columns else [])
+            df = port[id_cols + ["cum_portfolio", "cum_benchmark", "cum_active"]].melt(
+                id_vars=id_cols
             )
+            encoding = {
+                "x": alt.X("run_date:T", title="Date"),
+                "y": alt.Y("value:Q", title="Cumulative return (1 = start)"),
+                "color": alt.Color("variable:N", title="Portfolio"),
+            }
+            if "index" in port.columns:
+                encoding["detail"] = "index:N"
+            chart = alt.Chart(df).mark_line().encode(**encoding).properties(height=320)
             st.altair_chart(chart, use_container_width=True)
 
 

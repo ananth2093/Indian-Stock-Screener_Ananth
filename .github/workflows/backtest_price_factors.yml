@@ -1,0 +1,35 @@
+name: Monthly India price factor backtest
+
+on:
+  schedule:
+    # Monthly at 13:00 UTC, offset from the 11:00 UTC weekday snapshot run.
+    - cron: '0 13 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run India price factor backtest
+        run: python backtest_price_factors.py
+
+      - name: Commit backtest results
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "chore: update India price factor backtest [skip ci]"
+          file_pattern: data/evaluation/price_factor_*.csv

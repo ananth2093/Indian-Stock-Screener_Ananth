@@ -39,61 +39,63 @@ COL_RQ3 = "Rev Q3 (1000Cr)"
 COL_RQ4 = "Rev Q4 (1000Cr)"
 
 MIN_GROWTH_PCT_FOR_PEG = 5.0
+CAGR_EXPONENT = 4.0 / 3.0
 
 # ── Sector-adaptive weights ───────────────────────────────────────────────────
 SECTOR_FACTOR_WEIGHTS = {
     "Information Technology": {
-        "valuation": 0.20, "quality": 0.25, "peg": 0.25,
-        "earn_traj": 0.15, "momentum": 0.15,
+        "valuation": 0.24, "quality": 0.29, "peg": 0.29,
+        "earn_traj": 0.18, "momentum": 0.00,
     },
     "Consumer Discretionary": {
-        "valuation": 0.20, "quality": 0.20, "peg": 0.22,
-        "earn_traj": 0.18, "momentum": 0.20,
+        "valuation": 0.25, "quality": 0.25, "peg": 0.28,
+        "earn_traj": 0.22, "momentum": 0.00,
     },
     "Communication Services": {
-        "valuation": 0.22, "quality": 0.23, "peg": 0.22,
-        "earn_traj": 0.18, "momentum": 0.15,
+        "valuation": 0.26, "quality": 0.27, "peg": 0.26,
+        "earn_traj": 0.21, "momentum": 0.00,
     },
     "Health Care": {
-        "valuation": 0.25, "quality": 0.30, "peg": 0.18,
-        "earn_traj": 0.15, "momentum": 0.12,
+        "valuation": 0.28, "quality": 0.35, "peg": 0.20,
+        "earn_traj": 0.17, "momentum": 0.00,
     },
     "Industrials": {
-        "valuation": 0.25, "quality": 0.28, "peg": 0.18,
-        "earn_traj": 0.17, "momentum": 0.12,
+        "valuation": 0.28, "quality": 0.33, "peg": 0.20,
+        "earn_traj": 0.19, "momentum": 0.00,
     },
     "Consumer Staples": {
-        "valuation": 0.28, "quality": 0.32, "peg": 0.10,
-        "earn_traj": 0.15, "momentum": 0.15,
+        "valuation": 0.33, "quality": 0.37, "peg": 0.12,
+        "earn_traj": 0.18, "momentum": 0.00,
     },
     "Financials": {
-        "valuation": 0.30, "quality": 0.25, "peg": 0.18,
-        "earn_traj": 0.17, "momentum": 0.10,
+        "valuation": 0.33, "quality": 0.28, "peg": 0.20,
+        "earn_traj": 0.19, "momentum": 0.00,
     },
     "Energy": {
-        "valuation": 0.30, "quality": 0.18, "peg": 0.12,
-        "earn_traj": 0.15, "momentum": 0.25,
+        "valuation": 0.40, "quality": 0.24, "peg": 0.16,
+        "earn_traj": 0.20, "momentum": 0.00,
     },
     "Materials": {
-        "valuation": 0.28, "quality": 0.20, "peg": 0.12,
-        "earn_traj": 0.15, "momentum": 0.25,
+        "valuation": 0.37, "quality": 0.27, "peg": 0.16,
+        "earn_traj": 0.20, "momentum": 0.00,
     },
     "Real Estate": {
-        "valuation": 0.30, "quality": 0.18, "peg": 0.10,
-        "earn_traj": 0.22, "momentum": 0.20,
+        "valuation": 0.39, "quality": 0.22, "peg": 0.12,
+        "earn_traj": 0.27, "momentum": 0.00,
     },
     "Utilities": {
-        "valuation": 0.38, "quality": 0.27, "peg": 0.05,
-        "earn_traj": 0.15, "momentum": 0.15,
+        "valuation": 0.44, "quality": 0.32, "peg": 0.06,
+        "earn_traj": 0.18, "momentum": 0.00,
     },
 }
 
 DEFAULT_FACTOR_WEIGHTS = {
-    "valuation": 0.25, "quality": 0.25, "peg": 0.20,
-    "earn_traj": 0.15, "momentum": 0.15,
+    "valuation": 0.29, "quality": 0.29, "peg": 0.24,
+    "earn_traj": 0.18, "momentum": 0.00,
 }
 
 ROE_PRIMARY_SECTORS = {"Financials"}
+SLOAN_ACCRUALS_THRESHOLD = 0.08
 
 QUALITY_THRESHOLDS = {
     "roic_min":         8.0,
@@ -101,14 +103,30 @@ QUALITY_THRESHOLDS = {
     "op_margin_min":    5.0,
 }
 
+SECTOR_QUALITY_THRESHOLDS = {
+    "Information Technology": {"roic_min": 12.0, "int_coverage_min": 5.0, "op_margin_min": 15.0},
+    "Communication Services": {"roic_min":  8.0, "int_coverage_min": 3.0, "op_margin_min": 12.0},
+    "Consumer Discretionary": {"roic_min":  8.0, "int_coverage_min": 3.0, "op_margin_min":  8.0},
+    "Consumer Staples":       {"roic_min":  8.0, "int_coverage_min": 4.0, "op_margin_min":  6.0},
+    "Energy":                 {"roic_min":  6.0, "int_coverage_min": 3.0, "op_margin_min": 10.0},
+    "Financials":             {"roic_min":  8.0, "int_coverage_min": 3.0, "op_margin_min": 15.0},
+    "Health Care":            {"roic_min": 10.0, "int_coverage_min": 5.0, "op_margin_min": 12.0},
+    "Industrials":            {"roic_min":  9.0, "int_coverage_min": 4.0, "op_margin_min":  8.0},
+    "Materials":              {"roic_min":  7.0, "int_coverage_min": 3.0, "op_margin_min":  8.0},
+    "Real Estate":            {"roic_min":  5.0, "int_coverage_min": 2.0, "op_margin_min": 25.0},
+    "Utilities":              {"roic_min":  4.0, "int_coverage_min": 2.0, "op_margin_min": 12.0},
+}
+
 SECTOR_MAP = {
     "Financial Services":                "Financials",
     "Banking":                           "Financials",
     "Insurance":                         "Financials",
     "Diversified Financials":            "Financials",
+    "Financials":                        "Financials",
     "Information Technology":            "Information Technology",
     "IT":                                "Information Technology",
     "Oil Gas & Consumable Fuels":        "Energy",
+    "Oil, Gas & Consumable Fuels":       "Energy",
     "Oil & Gas":                         "Energy",
     "Energy":                            "Energy",
     "Power":                             "Utilities",
@@ -116,18 +134,30 @@ SECTOR_MAP = {
     "Fast Moving Consumer Goods":        "Consumer Staples",
     "FMCG":                              "Consumer Staples",
     "Consumer Goods":                    "Consumer Staples",
+    "Food Products":                     "Consumer Staples",
+    "Beverages":                         "Consumer Staples",
+    "Household Products":                "Consumer Staples",
     "Tobacco":                           "Consumer Staples",
+    "Consumer Staples":                  "Consumer Staples",
     "Automobile":                        "Consumer Discretionary",
     "Automobile And Auto Components":    "Consumer Discretionary",
+    "Consumer Services":                 "Consumer Discretionary",
     "Consumer Durables":                 "Consumer Discretionary",
+    "Textiles":                          "Consumer Discretionary",
     "Retailing":                         "Consumer Discretionary",
+    "Consumer Discretionary":            "Consumer Discretionary",
     "Construction":                      "Industrials",
+    "Construction & Engineering":        "Industrials",
     "Capital Goods":                     "Industrials",
+    "Transportation & Logistics":        "Industrials",
+    "Industrials":                       "Industrials",
     "Services":                          "Industrials",
     "Industrial Manufacturing":          "Industrials",
     "Infrastructure":                    "Industrials",
     "Ports & Shipping":                  "Industrials",
     "Metals & Mining":                   "Materials",
+    "Chemicals":                         "Materials",
+    "Materials":                         "Materials",
     "Metals":                            "Materials",
     "Mining":                            "Materials",
     "Cement & Cement Products":          "Materials",
@@ -140,18 +170,29 @@ SECTOR_MAP = {
     "Hospital & Diagnostic Centres":     "Health Care",
     "Telecommunication":                 "Communication Services",
     "Telecom":                           "Communication Services",
+    "Communication Services":            "Communication Services",
     "Media Entertainment & Publication": "Communication Services",
+    "Health Care":                       "Health Care",
     "Real Estate":                       "Real Estate",
     "Realty":                            "Real Estate",
 }
 
 # ─── Core helpers ─────────────────────────────────────────────────────────────
 def to_num(x):
-    return pd.to_numeric(x, errors="coerce")
+    value = pd.to_numeric(x, errors="coerce")
+    if isinstance(value, pd.Series):
+        return value.replace([np.inf, -np.inf], np.nan)
+    if isinstance(value, np.ndarray):
+        return np.where(np.isfinite(value), value, np.nan)
+    try:
+        return value if np.isfinite(value) else np.nan
+    except TypeError:
+        return value
 
 def sf(val):
     try:
-        return float(val) if val is not None else None
+        number = float(val) if val is not None else None
+        return number if number is not None and np.isfinite(number) else None
     except Exception:
         return None
 
@@ -164,7 +205,7 @@ def decimal_to_pct(val):
     if val is None:
         return None
     v = float(val)
-    if np.isnan(v):
+    if not np.isfinite(v):
         return None
     return v * 100.0 if abs(v) < 5.0 else v
 
@@ -196,7 +237,7 @@ def revenue_growth_pct_cagr(rev4):
         q1, q4 = float(q1), float(q4)
         if q1 <= 0 or q4 <= 0:
             return None
-        return ((q1 / q4) ** (1 / 3) - 1) * 100.0
+        return ((q1 / q4) ** CAGR_EXPONENT - 1.0) * 100.0
     except Exception:
         return None
 
@@ -210,7 +251,7 @@ def safe_float(obj):
         obj = obj.iloc[0]
     try:
         f = float(obj)
-        return None if np.isnan(f) else f
+        return f if np.isfinite(f) else None
     except Exception:
         return None
 
@@ -220,7 +261,7 @@ def _extract_scalar(info, *keys, default=None):
         if v is not None:
             try:
                 f = float(v)
-                if not np.isnan(f):
+                if np.isfinite(f):
                     return f
             except Exception:
                 pass
@@ -266,12 +307,27 @@ def _extract_rows(table):
         raw_s = re.sub(r"$.*?$", "", cols[sector_col].get_text(strip=True)).strip()
         if not raw_t or len(raw_t) < 2:
             continue
+        normalized_sector = re.sub(r"[^a-z0-9]+", " ", raw_s.lower()).strip()
         gics = SECTOR_MAP.get(raw_s)
         if gics is None:
-            for nse_name, gics_name in SECTOR_MAP.items():
-                if nse_name.lower() in raw_s.lower() or raw_s.lower() in nse_name.lower():
+            aliases = sorted(
+                SECTOR_MAP.items(), key=lambda item: len(item[0]), reverse=True
+            )
+            for nse_name, gics_name in aliases:
+                normalized_alias = re.sub(
+                    r"[^a-z0-9]+", " ", nse_name.lower()
+                ).strip()
+                if normalized_alias == normalized_sector:
                     gics = gics_name
                     break
+            if gics is None:
+                for nse_name, gics_name in aliases:
+                    normalized_alias = re.sub(
+                        r"[^a-z0-9]+", " ", nse_name.lower()
+                    ).strip()
+                    if normalized_alias and normalized_alias in normalized_sector:
+                        gics = gics_name
+                        break
         data.append({
             "Base":       raw_t,
             "Ticker":     raw_t + ".NS",
@@ -574,6 +630,210 @@ def _compute_true_roic(ticker_obj):
     except Exception:
         pass
     return None
+
+def _financial_statement(ticker_obj, quarterly_attrs, annual_attrs):
+    for attr in quarterly_attrs:
+        try:
+            frame = getattr(ticker_obj, attr)
+            if isinstance(frame, pd.DataFrame) and not frame.empty:
+                return frame, True
+        except Exception:
+            pass
+    for attr in annual_attrs:
+        try:
+            frame = getattr(ticker_obj, attr)
+            if isinstance(frame, pd.DataFrame) and not frame.empty:
+                return frame, False
+        except Exception:
+            pass
+    return None, False
+
+def _statement_values(frame, labels):
+    if frame is None or frame.empty:
+        return []
+    for label in labels:
+        matches = [
+            name for name in frame.index
+            if str(name).strip().lower() == label.lower()
+        ]
+        if not matches:
+            matches = [
+                name for name in frame.index
+                if label.lower() in str(name).strip().lower()
+            ]
+        if not matches:
+            continue
+        row = frame.loc[matches[0]]
+        if isinstance(row, pd.DataFrame):
+            row = row.iloc[0]
+        try:
+            columns = sorted(row.index, key=lambda col: pd.Timestamp(col), reverse=True)
+        except (TypeError, ValueError):
+            columns = list(row.index)
+        return [value for col in columns if (value := safe_float(row[col])) is not None]
+    return []
+
+def _statement_period_total(values, quarterly, offset=0):
+    period_count = 4 if quarterly else 1
+    period = values[offset : offset + period_count]
+    if len(period) < period_count:
+        return None
+    return float(sum(period))
+
+def _yahoo_quality_inputs(ticker_obj, info, market_cap):
+    income, income_quarterly = _financial_statement(
+        ticker_obj,
+        ("quarterly_income_stmt", "quarterly_financials"),
+        ("income_stmt", "financials"),
+    )
+    cashflow, cashflow_quarterly = _financial_statement(
+        ticker_obj,
+        ("quarterly_cashflow", "quarterly_cash_flow"),
+        ("cashflow", "cash_flow"),
+    )
+    balance, balance_quarterly = _financial_statement(
+        ticker_obj,
+        ("quarterly_balance_sheet", "quarterly_balancesheet"),
+        ("balance_sheet", "balancesheet"),
+    )
+
+    income_offset = 4 if income_quarterly else 1
+    net_values = _statement_values(
+        income,
+        ("Net Income", "Net Income Common Stockholders", "Net Income Continuous Operations"),
+    )
+    revenue_values = _statement_values(
+        income, ("Total Revenue", "Revenue", "Net Revenue", "Operating Revenue")
+    )
+    gross_profit_values = _statement_values(income, ("Gross Profit",))
+    net_income = _statement_period_total(net_values, income_quarterly)
+    prior_net_income = _statement_period_total(
+        net_values, income_quarterly, income_offset
+    )
+    revenue_ttm = _statement_period_total(revenue_values, income_quarterly)
+    prior_revenue = _statement_period_total(
+        revenue_values, income_quarterly, income_offset
+    )
+    gross_profit_ttm = _statement_period_total(
+        gross_profit_values, income_quarterly
+    )
+    prior_gross_profit = _statement_period_total(
+        gross_profit_values, income_quarterly, income_offset
+    )
+
+    ocf_values = _statement_values(
+        cashflow,
+        ("Operating Cash Flow", "Cash Flow from Continuing Operating Activities",
+         "Net Cash Provided By Operating Activities", "Cash From Operations"),
+    )
+    capex_values = _statement_values(
+        cashflow,
+        ("Capital Expenditure", "Capital Expenditures", "Purchase Of PPE",
+         "Purchases Of Property Plant And Equipment"),
+    )
+    ocf = _statement_period_total(ocf_values, cashflow_quarterly)
+    capex = _statement_period_total(capex_values, cashflow_quarterly)
+    if ocf is None:
+        ocf = _extract_scalar(info, "operatingCashflow")
+    fcf = _extract_scalar(info, "freeCashflow")
+    if fcf is None and ocf is not None and capex is not None:
+        fcf = ocf + capex
+    if net_income is None:
+        net_income = _extract_scalar(info, "netIncomeToCommon", "netIncome")
+
+    balance_offset = 4 if balance_quarterly else 1
+    assets_values = _statement_values(balance, ("Total Assets",))
+    current_assets_values = _statement_values(balance, ("Current Assets",))
+    current_liabilities_values = _statement_values(balance, ("Current Liabilities",))
+    debt_values = _statement_values(
+        balance,
+        ("Long Term Debt", "Long Term Debt And Capital Lease Obligation", "Total Debt"),
+    )
+    shares_values = _statement_values(
+        balance, ("Ordinary Shares Number", "Share Issued", "Common Stock Shares Outstanding")
+    )
+    assets_now = assets_values[0] if assets_values else _extract_scalar(info, "totalAssets")
+    assets_prev = (
+        assets_values[balance_offset]
+        if len(assets_values) > balance_offset else None
+    )
+    debt_now = debt_values[0] if debt_values else None
+    debt_prev = debt_values[balance_offset] if len(debt_values) > balance_offset else None
+    current_assets_now = current_assets_values[0] if current_assets_values else None
+    current_assets_prev = (
+        current_assets_values[balance_offset]
+        if len(current_assets_values) > balance_offset else None
+    )
+    current_liabilities_now = (
+        current_liabilities_values[0] if current_liabilities_values else None
+    )
+    current_liabilities_prev = (
+        current_liabilities_values[balance_offset]
+        if len(current_liabilities_values) > balance_offset else None
+    )
+    current_ratio = _extract_scalar(info, "currentRatio")
+    current_ratio_now = (
+        current_assets_now / current_liabilities_now
+        if current_assets_now is not None and current_liabilities_now
+        else current_ratio
+    )
+    current_ratio_prev = (
+        current_assets_prev / current_liabilities_prev
+        if current_assets_prev is not None and current_liabilities_prev
+        else None
+    )
+
+    gross_margin = decimal_to_pct(_extract_scalar(info, "grossMargins"))
+    gross_margin_prev = None
+    if gross_margin is None and revenue_ttm and gross_profit_ttm is not None:
+        gross_margin = gross_profit_ttm / revenue_ttm * 100.0
+    if prior_revenue and prior_gross_profit is not None:
+        gross_margin_prev = prior_gross_profit / prior_revenue * 100.0
+
+    roa = decimal_to_pct(_extract_scalar(info, "returnOnAssets"))
+    if roa is None and net_income is not None and assets_now and assets_now > 0:
+        avg_assets = (
+            (assets_now + assets_prev) / 2.0
+            if assets_prev is not None else assets_now
+        )
+        roa = net_income / avg_assets * 100.0
+    roa_prev = None
+    if prior_net_income is not None and assets_prev and assets_prev > 0:
+        roa_prev = prior_net_income / assets_prev * 100.0
+
+    div_yield = decimal_to_pct(_extract_scalar(info, "dividendYield"))
+    ev_raw = _extract_scalar(info, "enterpriseValue")
+    ebitda = _extract_scalar(info, "ebitda")
+    total_revenue = _extract_scalar(info, "totalRevenue")
+    ev_ebitda = _extract_scalar(info, "enterpriseToEbitda")
+    ev_sales = _extract_scalar(info, "enterpriseToRevenue")
+    if ev_ebitda is None and ev_raw is not None and ebitda and ebitda > 0:
+        ev_ebitda = ev_raw / ebitda
+    if ev_sales is None and ev_raw is not None and total_revenue and total_revenue > 0:
+        ev_sales = ev_raw / total_revenue
+
+    return {
+        "roa_ttm": roa,
+        "roa_prev": roa_prev,
+        "ocf_ttm": ocf,
+        "net_income_ttm": net_income,
+        "total_assets_now": assets_now,
+        "total_assets_prev": assets_prev,
+        "lt_debt_ratio_now": debt_now / assets_now if debt_now is not None and assets_now else None,
+        "lt_debt_ratio_prev": debt_prev / assets_prev if debt_prev is not None and assets_prev else None,
+        "current_ratio_now": current_ratio_now,
+        "current_ratio_prev": current_ratio_prev,
+        "shares_now": _extract_scalar(info, "sharesOutstanding") or (shares_values[0] if shares_values else None),
+        "shares_prev": shares_values[balance_offset] if len(shares_values) > balance_offset else None,
+        "gross_margin_now": gross_margin,
+        "gross_margin_prev": gross_margin_prev,
+        "fcf_ttm": fcf,
+        "fcf_yield_pct": fcf / market_cap * 100.0 if fcf is not None and market_cap and market_cap > 0 else None,
+        "ev_raw": ev_raw,
+        "ev_ebitda": ev_ebitda,
+        "ev_sales": ev_sales,
+        "div_yield": div_yield,
+    }
 
 # ─── Google Finance scraper ───────────────────────────────────────────────────
 def _parse_gf_number(raw):
@@ -910,6 +1170,7 @@ def fetch_yf_fundamentals(tickers: tuple) -> dict:
                     eps_growth = raw * 100.0
 
             rev4 = _quarterly_revenues(ticker_obj)
+            quality_inputs = _yahoo_quality_inputs(ticker_obj, info, mc)
 
             peg = peg_method = None
             if peg_yf and 0 < peg_yf <= 500:
@@ -940,6 +1201,7 @@ def fetch_yf_fundamentals(tickers: tuple) -> dict:
                 "earn_traj":    earn_traj,
                 "eps_growth":   eps_growth,
                 "rev4":         rev4,
+                **quality_inputs,
                 "_roic_true":   roic_true,   # internal flag for source audit
                 "_roic_roa":    roic_roa,
             }
@@ -1042,6 +1304,107 @@ def fetch_yf_fundamentals(tickers: tuple) -> dict:
 
 # ─── Momentum ─────────────────────────────────────────────────────────────────
 @st.cache_data(ttl=3600)
+def fetch_nifty_3mo_return():
+    for ticker in ("^CRSLDX", "^NSEI"):
+        try:
+            history = yf.Ticker(ticker).history(
+                period="12mo", interval="1d", auto_adjust=True, actions=False
+            )
+            if history is None or history.empty or "Close" not in history:
+                continue
+            closes = to_num(history["Close"]).dropna()
+            monthly = closes.resample("ME").last().dropna()
+            if len(monthly) < 4:
+                continue
+            price_now = safe_float(monthly.iloc[-1])
+            price_3mo = safe_float(monthly.iloc[-4])
+            if price_now is not None and price_3mo is not None and price_3mo > 0:
+                return (price_now / price_3mo - 1.0) * 100.0
+        except Exception:
+            continue
+    return None
+
+def compute_elite_momentum(monthly, closes, price, hi52, nifty_3mo=None):
+    components = {
+        "skip_month_raw": None,
+        "hi52_proximity": None,
+        "vs_ma200": None,
+        "rel_strength_nifty": None,
+    }
+    price = safe_float(price)
+    hi52 = safe_float(hi52)
+    if monthly is None or len(monthly) < 2 or price is None or price <= 0:
+        return None, components
+    price_monthly = safe_float(monthly.iloc[-1])
+    if price_monthly is None or price_monthly <= 0:
+        return None, components
+
+    def monthly_return(months):
+        index = -(months + 1)
+        if abs(index) > len(monthly):
+            return None
+        previous = safe_float(monthly.iloc[index])
+        return (
+            (price_monthly / previous - 1.0) * 100.0
+            if previous is not None and previous > 0 else None
+        )
+
+    ret_1mo, ret_3mo, ret_6mo = (
+        monthly_return(months) for months in (1, 3, 6)
+    )
+    daily_returns = to_num(closes).pct_change().dropna().tail(90)
+    trailing_vol = (
+        float(daily_returns.std() * np.sqrt(252) * 100.0)
+        if len(daily_returns) >= 15 else None
+    )
+    skip_month = None
+    if ret_6mo is not None and ret_1mo is not None:
+        skip_raw = ret_6mo - ret_1mo
+        scaled = skip_raw / trailing_vol if trailing_vol and trailing_vol > 0 else skip_raw
+        skip_month = float(np.clip(scaled / 2.0, -1.0, 1.0))
+    components["skip_month_raw"] = skip_month
+
+    if hi52 is not None and hi52 > 0:
+        components["hi52_proximity"] = float(
+            np.clip(1.0 + (price - hi52) / hi52 / 0.30, 0.0, 1.0)
+        )
+
+    close_values = to_num(closes).dropna()
+    if len(close_values) >= 200:
+        moving_average = float(close_values.tail(200).mean())
+        if moving_average > 0:
+            components["vs_ma200"] = float(
+                np.clip((price - moving_average) / moving_average / 0.30, -1.0, 1.0)
+            )
+    elif len(close_values) >= 50:
+        moving_average = float(close_values.tail(50).mean())
+        if moving_average > 0:
+            components["vs_ma200"] = float(
+                np.clip((price - moving_average) / moving_average / 0.20, -1.0, 1.0)
+            )
+
+    if nifty_3mo is not None and ret_3mo is not None:
+        components["rel_strength_nifty"] = float(
+            np.clip((ret_3mo - nifty_3mo) / 20.0, -1.0, 1.0)
+        )
+    weights = (
+        ("skip_month_raw", 0.40),
+        ("hi52_proximity", 0.25),
+        ("vs_ma200", 0.20),
+        ("rel_strength_nifty", 0.15),
+    )
+    available_weight = sum(
+        weight for key, weight in weights if components[key] is not None
+    )
+    if available_weight == 0:
+        return None, components
+    composite = sum(
+        components[key] * weight
+        for key, weight in weights if components[key] is not None
+    ) / available_weight
+    return float(composite), components
+
+@st.cache_data(ttl=3600)
 def fetch_momentum_batch(tickers):
     """Fetch momentum metrics using a bulk Yahoo Finance download.
 
@@ -1053,6 +1416,7 @@ def fetch_momentum_batch(tickers):
     out = {t: {} for t in tl}
     if not tl:
         return out
+    nifty_3mo = fetch_nifty_3mo_return()
 
     # One bulk call for ~1 year of daily closes for all tickers.
     bulk = None
@@ -1088,7 +1452,7 @@ def fetch_momentum_batch(tickers):
                 close = bulk.get("Close")
             if close is None or close.empty:
                 return None
-            s = pd.to_numeric(close, errors="coerce").dropna()
+            s = to_num(close).dropna()
             return s if len(s) >= 2 else None
         except Exception:
             return None
@@ -1101,38 +1465,46 @@ def fetch_momentum_batch(tickers):
                 s = yf.Ticker(t).history(
                     period="1y", interval="1d",
                     auto_adjust=True, actions=False)["Close"]
-                s = pd.to_numeric(s, errors="coerce").dropna()
+                s = to_num(s).dropna()
             except Exception:
                 return t, {}
         if s is None or len(s) < 22:
             return t, {}
 
         px_now = float(s.iloc[-1])
-        n = len(s)
+        hi52, lo52 = float(s.max()), float(s.min())
+        monthly = s.resample("ME").last().dropna()
 
-        r1 = (px_now / float(s.iloc[-min(n, 22)]) - 1) * 100.0
-        r3 = (px_now / float(s.iloc[-min(n, 64)]) - 1) * 100.0 if n >= 64 else None
-        r6 = (px_now / float(s.iloc[-min(n, 127)]) - 1) * 100.0 if n >= 127 else None
+        def ret_mo(months):
+            idx = -(months + 1)
+            if abs(idx) > len(monthly):
+                return None
+            previous = float(monthly.iloc[idx])
+            return (
+                (float(monthly.iloc[-1]) / previous - 1.0) * 100.0
+                if previous > 0 else None
+            )
 
-        trailing_vol = None
-        if n >= 30:
-            dr = s.pct_change().dropna().tail(90)
-            if len(dr) >= 15:
-                trailing_vol = float(dr.std() * np.sqrt(252) * 100.0)
-
-        skip = (r6 - r1) if (r6 is not None and r1 is not None) else None
-        mom = None
-        if skip is not None and trailing_vol and trailing_vol > 0:
-            mom = skip / trailing_vol
-        elif skip is not None:
-            mom = skip
+        r1, r3, r6 = (ret_mo(months) for months in (1, 3, 6))
+        daily_returns = s.pct_change().dropna().tail(90)
+        trailing_vol = (
+            float(daily_returns.std() * np.sqrt(252) * 100.0)
+            if len(daily_returns) >= 15 else None
+        )
+        mom, components = compute_elite_momentum(
+            monthly, s, px_now, hi52, nifty_3mo
+        )
 
         return t, {
-            "ret_1mo":        r1,
-            "ret_3mo":        r3,
-            "ret_6mo":        r6,
-            "trailing_vol":   trailing_vol,
+            "price": px_now,
+            "hi52": hi52,
+            "lo52": lo52,
+            "ret_1mo": r1,
+            "ret_3mo": r3,
+            "ret_6mo": r6,
+            "trailing_vol": trailing_vol,
             "momentum_score": mom,
+            **components,
         }
 
     CHUNK = 20
@@ -1148,210 +1520,494 @@ def fetch_momentum_batch(tickers):
     stat.empty()
     return out
 
-# ─── Quality Score ────────────────────────────────────────────────────────────
-def compute_quality_score(roic, roe, int_coverage, op_margin, sector=None):
-    scores = []
-    if sector in ROE_PRIMARY_SECTORS:
-        profitability = roe
-    else:
-        profitability = roic if roic is not None else roe
+# ─── Elite scoring ────────────────────────────────────────────────────────────
+def winsorise(series: pd.Series, lower=0.01, upper=0.99) -> pd.Series:
+    series = to_num(series)
+    valid = series.dropna()
+    if valid.empty:
+        return series.copy()
+    return series.clip(lower=valid.quantile(lower), upper=valid.quantile(upper))
 
-    if profitability is not None and not pd.isna(profitability):
-        pf = float(profitability)
+def mad_zscore(series: pd.Series) -> pd.Series:
+    series = to_num(series)
+    valid = series.dropna()
+    if valid.empty:
+        return pd.Series(0.0, index=series.index)
+    median = valid.median()
+    mad = (valid - median).abs().median()
+    if mad == 0:
+        return pd.Series(0.0, index=series.index)
+    return (series - median) / (1.4826 * mad)
+
+def elite_factor_score(series: pd.Series, ascending=True) -> pd.Series:
+    series = to_num(series)
+    if series.dropna().empty:
+        return pd.Series(0.0, index=series.index)
+    winsorized = winsorise(series.copy())
+    if ascending:
+        winsorized = -winsorized
+    z_score = mad_zscore(winsorized).clip(-3.0, 3.0)
+    z_min, z_max = z_score.min(), z_score.max()
+    scaled = (
+        (z_score - z_min) / (z_max - z_min) * 100.0
+        if z_max > z_min else pd.Series(50.0, index=series.index)
+    )
+    return scaled.fillna(0.0)
+
+def missing_factor_penalty(row, factor_cols):
+    missing = sum(1 for col in factor_cols if pd.isna(row.get(col)))
+    if missing >= 3:
+        return 0.70
+    if missing == 2:
+        return 0.85
+    if missing == 1:
+        return 0.95
+    return 1.00
+
+def compute_piotroski_fscore(data: dict) -> tuple:
+    score = 0
+    components = {}
+    roa = sf(data.get("roa_ttm"))
+    ocf = sf(data.get("ocf_ttm"))
+    net_income = sf(data.get("net_income_ttm"))
+
+    p1 = int(roa is not None and roa > 0)
+    components["P1_ROA_pos"] = p1
+    score += p1
+    p2 = int(ocf is not None and ocf > 0)
+    components["P2_OCF_pos"] = p2
+    score += p2
+
+    roa_prev = sf(data.get("roa_prev"))
+    p3 = int(roa is not None and roa_prev is not None and roa > roa_prev)
+    components["P3_ROA_improving"] = p3
+    score += p3
+    p4 = int(ocf is not None and net_income is not None and ocf > net_income)
+    components["P4_accruals_ok"] = p4
+    score += p4
+
+    debt_now = sf(data.get("lt_debt_ratio_now"))
+    debt_prev = sf(data.get("lt_debt_ratio_prev"))
+    l1 = int(debt_now is not None and debt_prev is not None and debt_now < debt_prev)
+    components["L1_leverage_down"] = l1
+    score += l1
+    ratio_now = sf(data.get("current_ratio_now"))
+    ratio_prev = sf(data.get("current_ratio_prev"))
+    l2 = int(ratio_now is not None and ratio_prev is not None and ratio_now > ratio_prev)
+    components["L2_liquidity_up"] = l2
+    score += l2
+    shares_now = sf(data.get("shares_now"))
+    shares_prev = sf(data.get("shares_prev"))
+    l3 = int(
+        shares_now is not None and shares_prev is not None
+        and shares_now <= shares_prev * 1.02
+    )
+    components["L3_no_dilution"] = l3
+    score += l3
+
+    margin_now = sf(data.get("gross_margin_now"))
+    margin_prev = sf(data.get("gross_margin_prev"))
+    o1 = int(
+        margin_now is not None and margin_prev is not None
+        and margin_now > margin_prev
+    )
+    components["O1_gross_margin_up"] = o1
+    score += o1
+    revenue_growth = sf(data.get("rev_growth_pct"))
+    o2 = int(revenue_growth is not None and revenue_growth > 0)
+    components["O2_asset_turn_up"] = o2
+    score += o2
+    return score, components
+
+def compute_sloan_ratio(net_income, ocf, total_assets_now, total_assets_prev):
+    values = [sf(value) for value in (net_income, ocf, total_assets_now, total_assets_prev)]
+    if any(value is None for value in values):
+        return None
+    net_income, ocf, assets_now, assets_prev = values
+    average_assets = (assets_now + assets_prev) / 2.0
+    if average_assets <= 0:
+        return None
+    return (net_income - ocf) / average_assets
+
+def compute_quality_score_elite(
+    roic, roe, int_coverage, op_margin,
+    gross_margin_now=None, gross_margin_prev=None,
+    fcf_ni_ratio=None, piotroski_f=None, sloan_ratio=None, sector=None,
+):
+    roic, roe, int_coverage, op_margin = map(
+        sf, (roic, roe, int_coverage, op_margin)
+    )
+    gross_margin_now, gross_margin_prev, piotroski_f, sloan_ratio = map(
+        sf, (gross_margin_now, gross_margin_prev, piotroski_f, sloan_ratio)
+    )
+    profitability = (
+        roe if sector in ROE_PRIMARY_SECTORS
+        else (roic if roic is not None else roe)
+    )
+    if profitability is not None:
+        score = (
+            min(100.0, np.log1p(profitability) / np.log1p(30.0) * 100.0)
+            if profitability > 0 else 0.0
+        )
+    else:
+        score = 0.0
+    scores = [score]
+    weights = [0.25]
+
+    scores.append(
+        min(100.0, max(0.0, int_coverage / 10.0 * 100.0))
+        if int_coverage is not None else 0.0
+    )
+    weights.append(0.15)
+    if sector not in ROE_PRIMARY_SECTORS:
         scores.append(
-            min(100.0, np.log1p(max(pf, 0)) / np.log1p(30.0) * 100.0)
-            if pf > 0 else 0.0)
+            min(100.0, max(0.0, op_margin / 40.0 * 100.0))
+            if op_margin is not None else 0.0
+        )
+        weights.append(0.15)
+    if gross_margin_now is not None:
+        gross_score = min(100.0, max(0.0, gross_margin_now / 60.0 * 100.0))
+        if gross_margin_prev and gross_margin_now > gross_margin_prev:
+            gross_score = min(100.0, gross_score * 1.10)
+        scores.append(gross_score)
     else:
         scores.append(0.0)
-
-    if int_coverage is not None and not pd.isna(int_coverage):
-        scores.append(min(100.0, max(0.0, float(int_coverage) / 10.0 * 100.0)))
+    weights.append(0.20)
+    scores.append(
+        piotroski_f / 9.0 * 100.0 if piotroski_f is not None else 0.0
+    )
+    weights.append(0.15)
+    if sloan_ratio is not None:
+        clipped_sloan = max(-0.15, min(0.05, sloan_ratio))
+        scores.append((0.05 - clipped_sloan) / 0.20 * 100.0)
     else:
         scores.append(0.0)
+    weights.append(0.10)
+    total_weight = sum(weights)
+    return sum(value * weight for value, weight in zip(scores, weights)) / total_weight
 
-    if sector not in ROE_PRIMARY_SECTORS:
-        if op_margin is not None and not pd.isna(op_margin):
-            scores.append(min(100.0, max(0.0, float(op_margin) / 40.0 * 100.0)))
-        else:
-            scores.append(0.0)
+def compute_valuation_subscore(eligible: pd.DataFrame) -> pd.Series:
+    eligible = eligible.copy()
+    for column in ("FCF Yield%", "EV/EBITDA", "Fwd P/E", "P/E"):
+        if column not in eligible:
+            eligible[column] = np.nan
+        eligible[column] = to_num(eligible[column])
+    scores = pd.DataFrame(index=eligible.index)
+    weights = []
+    if eligible["FCF Yield%"].notna().sum() >= 5:
+        scores["fcf"] = elite_factor_score(eligible["FCF Yield%"], ascending=False)
+        weights.append(("fcf", 0.40))
+    if eligible["EV/EBITDA"].notna().sum() >= 5:
+        scores["evebitda"] = elite_factor_score(eligible["EV/EBITDA"], ascending=True)
+        weights.append(("evebitda", 0.35))
+    pe_input = eligible["Fwd P/E"].fillna(eligible["P/E"])
+    if pe_input.notna().sum() >= 5:
+        scores["pe"] = elite_factor_score(pe_input, ascending=True)
+        weights.append(("pe", 0.25))
+    if not weights:
+        return pd.Series(50.0, index=eligible.index)
+    total_weight = sum(weight for _, weight in weights)
+    composite = sum(
+        scores[name] * (weight / total_weight)
+        for name, weight in weights if name in scores.columns
+    )
+    return composite.fillna(0.0)
 
-    return sum(scores) / len(scores) if scores else None
-
-def quality_flag(roic, roe, ic, om, de, sector=None):
-    flags = []
-    if sector in ROE_PRIMARY_SECTORS:
-        profitability = roe
-        prof_label    = "ROE"
-    else:
-        profitability = roic if (roic is not None and not pd.isna(roic)) else roe
-        prof_label    = "ROIC" if (roic is not None and not pd.isna(roic)) else "ROE"
-
-    if (profitability is not None and not pd.isna(profitability)
-            and profitability < QUALITY_THRESHOLDS["roic_min"]):
-        flags.append("{}<8%".format(prof_label))
-    if ic is not None and not pd.isna(ic) and ic < QUALITY_THRESHOLDS["int_coverage_min"]:
-        flags.append("IntCov<3x")
-    if sector not in ROE_PRIMARY_SECTORS:
-        if om is not None and not pd.isna(om) and om < QUALITY_THRESHOLDS["op_margin_min"]:
-            flags.append("Margin<5%")
-    de_note = " | D/E:{:.1f}".format(de) if (de is not None and not pd.isna(de)) else ""
-    return (", ".join(flags) if flags else "Pass") + de_note
-
-# ─── Ranking ──────────────────────────────────────────────────────────────────
 def compute_rank_by_sector(scr):
     scr = scr.copy()
-    scr["Score"] = pd.NA
-    scr["Rank"]  = pd.NA
+    if "Sector" not in scr:
+        scr["Sector"] = "Unknown"
+    if "Eligible" not in scr:
+        scr["Eligible"] = True
+    for column in (
+        "P/E", "Fwd P/E", "PEG", "Quality Score", "Earn Traj",
+        "FCF Yield%", "EV/EBITDA",
+    ):
+        if column not in scr:
+            scr[column] = np.nan
+        scr[column] = to_num(scr[column])
+    scr["Eligible"] = scr["Eligible"].fillna(False).astype(bool)
+    scr["Score"] = np.nan
+    scr["Rank"] = np.nan
 
     for sector in scr["Sector"].dropna().unique():
-        g    = scr[scr["Sector"] == sector].copy()
-        elig = g[g["Eligible"]].copy()
-        if elig.empty:
+        eligible = scr.loc[
+            (scr["Sector"] == sector) & scr["Eligible"]
+        ].copy()
+        if eligible.empty:
             continue
-
-        W = SECTOR_FACTOR_WEIGHTS.get(sector, DEFAULT_FACTOR_WEIGHTS)
-
-        pe_input         = elig["Fwd P/E"].fillna(elig["P/E"])
-        elig["_s_val"]   = percentile_score(pe_input,               ascending=True)
-        elig["_s_peg"]   = percentile_score(elig["PEG"],            ascending=True)
-        elig["_s_mom"]   = percentile_score(elig["Momentum Score"], ascending=False)
-        elig["_s_etraj"] = percentile_score(elig["Earn Traj"],      ascending=False)
-
-        qs    = elig["Quality Score"]
-        q_min = qs.min(); q_max = qs.max()
-        if pd.notna(q_min) and pd.notna(q_max) and q_max > q_min:
-            elig["_s_quality"] = (qs - q_min) / (q_max - q_min) * 100.0
-        else:
-            elig["_s_quality"] = qs.fillna(0.0)
-        elig["_s_quality"] = elig["_s_quality"].fillna(0.0)
-
-        raw = (W["valuation"] * elig["_s_val"]     +
-               W["quality"]   * elig["_s_quality"] +
-               W["peg"]       * elig["_s_peg"]     +
-               W["earn_traj"] * elig["_s_etraj"]   +
-               W["momentum"]  * elig["_s_mom"])
-
-        factor_cols = ["P/E", "PEG", "Quality Score", "Earn Traj", "Momentum Score"]
-        penalties   = elig.apply(
-            lambda r: missing_factor_penalty(r, factor_cols), axis=1)
-        elig["Score"] = raw * penalties
-        elig = elig.sort_values("Score", ascending=False)
-        elig["Rank"] = range(1, len(elig) + 1)
-        scr.loc[elig.index, "Score"] = elig["Score"]
-        scr.loc[elig.index, "Rank"]  = elig["Rank"]
-
+        weights = SECTOR_FACTOR_WEIGHTS.get(sector, DEFAULT_FACTOR_WEIGHTS)
+        eligible["_valuation"] = compute_valuation_subscore(eligible)
+        eligible["_peg"] = elite_factor_score(eligible["PEG"], ascending=True)
+        eligible["_earn_traj"] = elite_factor_score(
+            eligible["Earn Traj"], ascending=False
+        )
+        quality = eligible["Quality Score"]
+        q_min, q_max = quality.min(), quality.max()
+        eligible["_quality"] = (
+            (quality - q_min) / (q_max - q_min) * 100.0
+            if pd.notna(q_min) and pd.notna(q_max) and q_max > q_min
+            else quality.fillna(0.0)
+        ).fillna(0.0)
+        raw = (
+            weights["valuation"] * eligible["_valuation"]
+            + weights["quality"] * eligible["_quality"]
+            + weights["peg"] * eligible["_peg"]
+            + weights["earn_traj"] * eligible["_earn_traj"]
+        )
+        factors = ["P/E", "PEG", "Quality Score", "Earn Traj"]
+        raw *= eligible.apply(
+            lambda row: missing_factor_penalty(row, factors), axis=1
+        )
+        eligible["Score"] = raw
+        eligible = eligible.sort_values("Score", ascending=False)
+        eligible["Rank"] = range(1, len(eligible) + 1)
+        scr.loc[eligible.index, "Score"] = eligible["Score"]
+        scr.loc[eligible.index, "Rank"] = eligible["Rank"]
     return scr
 
-def compute_conviction_scores(scr):
-    KEY = ["P/E", "PEG", "Quality Score", "Momentum Score", "Earn Traj"]
+def compute_conviction_scores_elite(scr: pd.DataFrame) -> pd.DataFrame:
     scr = scr.copy()
-    scr["_comp"] = scr.apply(
-        lambda r: sum(1 for c in KEY
-                      if c in r.index and pd.notna(r[c])) / len(KEY), axis=1)
-    med_pe  = scr["P/E"].median()
-    sec_map = scr.groupby("Sector")["P/E"].median()
+    if "Sector" not in scr:
+        scr["Sector"] = "Unknown"
+    for column in ("P/E", "Fwd P/E", "PEG", "Quality Score", "Earn Traj", "Score"):
+        if column not in scr:
+            scr[column] = np.nan
+        scr[column] = to_num(scr[column])
+    for column in ("Piotroski F", "Sloan Ratio"):
+        if column not in scr:
+            scr[column] = np.nan
+        scr[column] = to_num(scr[column])
+    key_factors = ["P/E", "Fwd P/E", "PEG", "Quality Score", "Earn Traj"]
+    scr["_completeness"] = scr[key_factors].notna().sum(axis=1) / len(key_factors)
+    sector_medians = scr.groupby("Sector")["P/E"].median()
+    scr["_sector_med_pe"] = scr["Sector"].map(sector_medians)
 
-    def sec_disc(s):
-        if pd.isna(med_pe) or med_pe == 0:
-            return 1.0
-        sp = sec_map.get(s)
-        if pd.isna(sp) or sp == 0:
-            return 1.0
-        return float(np.clip(med_pe / sp, 0.7, 1.3))
+    def signal_agreement(row):
+        signals = []
+        pe, median = row.get("P/E"), row.get("_sector_med_pe")
+        if pd.notna(pe) and pd.notna(median) and median > 0:
+            signals.append(
+                1.0 if pe < median * 0.9 else (-1.0 if pe > median * 1.1 else 0.0)
+            )
+        earnings = row.get("Earn Traj")
+        if pd.notna(earnings):
+            signals.append(float(earnings))
+        return (
+            float(np.clip(1.0 - float(np.std(signals)) / 1.5, 0.0, 1.0))
+            if len(signals) >= 2 else 0.5
+        )
 
-    scr["_disc"]            = scr["Sector"].map(sec_disc)
-    raw                     = scr["Score"] * scr["_comp"] * scr["_disc"]
-    cmin, cmax              = raw.min(), raw.max()
+    scr["_signal_agreement"] = scr.apply(signal_agreement, axis=1)
+
+    def anomaly_multiplier(row):
+        multiplier = 1.0
+        piotroski = row.get("Piotroski F")
+        if pd.notna(piotroski) and float(piotroski) <= 2:
+            multiplier *= 0.70
+        sloan = row.get("Sloan Ratio")
+        if pd.notna(sloan) and float(sloan) > SLOAN_ACCRUALS_THRESHOLD:
+            multiplier *= 0.85
+        return multiplier
+
+    scr["_anomaly_mult"] = scr.apply(anomaly_multiplier, axis=1)
+    raw_conviction = (
+        scr["Score"]
+        * (0.5 + 0.5 * scr["_completeness"])
+        * (0.7 + 0.3 * scr["_signal_agreement"])
+        * scr["_anomaly_mult"]
+    )
+    minimum, maximum = raw_conviction.min(), raw_conviction.max()
     scr["Conviction Score"] = (
-        (raw - cmin) / (cmax - cmin) * 100.0 if cmax > cmin else 50.0)
-    return scr.drop(columns=["_comp", "_disc"])
+        (raw_conviction - minimum) / (maximum - minimum) * 100.0
+        if pd.notna(minimum) and pd.notna(maximum) and maximum > minimum
+        else pd.Series(50.0, index=scr.index)
+    )
+    return scr.drop(
+        columns=["_completeness", "_signal_agreement", "_anomaly_mult", "_sector_med_pe"]
+    )
+
+def compute_cross_sectional_scores(scr: pd.DataFrame) -> pd.DataFrame:
+    scr = scr.copy()
+    for column in ("Fwd P/E", "P/E", "Quality Score", "PEG", "Earn Traj"):
+        if column not in scr:
+            scr[column] = np.nan
+        scr[column] = to_num(scr[column])
+    cross_sectional = (
+        0.25 * elite_factor_score(
+            scr["Fwd P/E"].fillna(scr["P/E"]), ascending=True
+        )
+        + 0.25 * elite_factor_score(scr["Quality Score"], ascending=False)
+        + 0.20 * elite_factor_score(scr["PEG"], ascending=True)
+        + 0.15 * elite_factor_score(scr["Earn Traj"], ascending=False)
+    )
+    minimum, maximum = cross_sectional.min(), cross_sectional.max()
+    scr["CS Score"] = (
+        (cross_sectional - minimum) / (maximum - minimum) * 100.0
+        if pd.notna(minimum) and pd.notna(maximum) and maximum > minimum
+        else pd.Series(50.0, index=scr.index)
+    )
+    return scr
+
+def compute_quality_score(roic, roe, int_coverage, op_margin, sector=None, **kwargs):
+    return compute_quality_score_elite(
+        roic, roe, int_coverage, op_margin, sector=sector, **kwargs
+    )
+
+def compute_conviction_scores(scr):
+    return compute_conviction_scores_elite(scr)
+
+def _sector_quality_thresholds(sector):
+    return SECTOR_QUALITY_THRESHOLDS.get(sector, QUALITY_THRESHOLDS)
+
+def quality_flag(roic, roe, ic, om, sloan_ratio=None, sector=None):
+    flags = []
+    thresholds = _sector_quality_thresholds(sector)
+    profitability = (
+        roe if sector in ROE_PRIMARY_SECTORS
+        else (roic if roic is not None and not pd.isna(roic) else roe)
+    )
+    label = "ROE" if sector in ROE_PRIMARY_SECTORS else (
+        "ROIC" if roic is not None and not pd.isna(roic) else "ROE"
+    )
+    if profitability is not None and not pd.isna(profitability):
+        if float(profitability) < thresholds["roic_min"]:
+            flags.append(f"{label}<{thresholds['roic_min']:.0f}%")
+    if ic is not None and not pd.isna(ic) and float(ic) < thresholds["int_coverage_min"]:
+        flags.append(f"IntCov<{thresholds['int_coverage_min']:.0f}x")
+    if sector not in ROE_PRIMARY_SECTORS:
+        if om is not None and not pd.isna(om) and float(om) < thresholds["op_margin_min"]:
+            flags.append(f"Margin<{thresholds['op_margin_min']:.0f}%")
+    if (
+        sloan_ratio is not None and not pd.isna(sloan_ratio)
+        and float(sloan_ratio) > SLOAN_ACCRUALS_THRESHOLD
+    ):
+        flags.append("HighAccruals")
+    return ", ".join(flags) if flags else "Pass"
 
 # ─── Build screener table ─────────────────────────────────────────────────────
 def build_screener_table(universe_df, yf_fundamentals, momentum_map):
     rows = []
     for _, r in universe_df.iterrows():
-        t    = r["Ticker"]
+        t = r["Ticker"]
         base = r["Base"]
-        sec  = r["Sector"]
-        fd   = yf_fundamentals.get(t, {})
-        mom  = momentum_map.get(t, {})
+        sec = r["Sector"]
+        fd = yf_fundamentals.get(t, {})
+        mom = momentum_map.get(t, {})
 
-        price  = to_num(fd.get("price"))
-        mc     = to_num(fd.get("mc"))
-        hi52   = to_num(fd.get("hi52"))
-        lo52   = to_num(fd.get("lo52"))
-        pe     = to_num(fd.get("pe"))
+        price = to_num(mom.get("price"))
+        if pd.isna(price):
+            price = to_num(fd.get("price"))
+        mc = to_num(fd.get("mc"))
+        hi52 = to_num(mom.get("hi52"))
+        lo52 = to_num(mom.get("lo52"))
+        if pd.isna(hi52):
+            hi52 = to_num(fd.get("hi52"))
+        if pd.isna(lo52):
+            lo52 = to_num(fd.get("lo52"))
+        pe = to_num(fd.get("pe"))
         fwd_pe = to_num(fd.get("fwd_pe"))
-        peg    = to_num(fd.get("peg"))
-        roic   = to_num(fd.get("roic"))
-        roe    = to_num(fd.get("roe"))
-        ic     = to_num(fd.get("int_coverage"))
-        om     = to_num(fd.get("op_margin"))
-        de     = to_num(fd.get("debt_eq"))
-        earn_traj  = to_num(fd.get("earn_traj"))
-        eps_growth = fd.get("eps_growth")
+        peg = to_num(fd.get("peg"))
+        roic = to_num(fd.get("roic"))
+        roe = to_num(fd.get("roe"))
+        ic = to_num(fd.get("int_coverage"))
+        op_margin = to_num(fd.get("op_margin"))
+        debt_equity = to_num(fd.get("debt_eq"))
+        earn_traj = to_num(fd.get("earn_traj"))
 
-        pos52 = None
-        if (pd.notna(price) and pd.notna(hi52) and pd.notna(lo52)
-                and hi52 != lo52):
-            pos52 = float(np.clip(
-                (price - lo52) / (hi52 - lo52) * 100.0, 0.0, 105.0))
+        pos52 = np.nan
+        if pd.notna(price) and pd.notna(hi52) and pd.notna(lo52) and hi52 != lo52:
+            pos52 = float(np.clip((price - lo52) / (hi52 - lo52) * 100.0, 0.0, 105.0))
 
-        rev4                = fd.get("rev4", [None] * 4)
-        rq1, rq2, rq3, rq4 = [to_num(x) for x in rev4]
-        growth              = revenue_growth_pct_cagr([rq1, rq2, rq3, rq4])
+        rev4 = fd.get("rev4", [None] * 4)
+        rq1, rq2, rq3, rq4 = [to_num(value) for value in rev4]
+        growth = to_num(revenue_growth_pct_cagr([rq1, rq2, rq3, rq4]))
 
-        q_score = compute_quality_score(
-            float(roic) if pd.notna(roic) else None,
-            float(roe)  if pd.notna(roe)  else None,
-            float(ic)   if pd.notna(ic)   else None,
-            float(om)   if pd.notna(om)   else None,
+        financials = dict(fd)
+        financials["rev_growth_pct"] = sf(growth)
+        piotroski_f, _ = compute_piotroski_fscore(financials)
+        sloan_ratio = compute_sloan_ratio(
+            fd.get("net_income_ttm"),
+            fd.get("ocf_ttm"),
+            fd.get("total_assets_now"),
+            fd.get("total_assets_prev"),
+        )
+        fcf_ttm = sf(fd.get("fcf_ttm"))
+        net_income = sf(fd.get("net_income_ttm"))
+        fcf_ni_ratio = (
+            fcf_ttm / net_income
+            if fcf_ttm is not None and net_income not in (None, 0) else None
+        )
+        fcf_yield = sf(fd.get("fcf_yield_pct"))
+        if fcf_yield is None and fcf_ttm is not None and sf(mc) not in (None, 0):
+            fcf_yield = fcf_ttm / sf(mc) * 100.0
+
+        gross_margin_now = sf(fd.get("gross_margin_now"))
+        gross_margin_prev = sf(fd.get("gross_margin_prev"))
+        quality_score = compute_quality_score_elite(
+            roic, roe, ic, op_margin,
+            gross_margin_now=gross_margin_now,
+            gross_margin_prev=gross_margin_prev,
+            fcf_ni_ratio=fcf_ni_ratio,
+            piotroski_f=piotroski_f,
+            sloan_ratio=sloan_ratio,
             sector=sec,
         )
 
-        ret_1mo   = to_num(mom.get("ret_1mo"))
-        ret_3mo   = to_num(mom.get("ret_3mo"))
-        ret_6mo   = to_num(mom.get("ret_6mo"))
-        mom_score = to_num(mom.get("momentum_score"))
-        t_vol     = to_num(mom.get("trailing_vol"))
+        ret_1mo = to_num(mom.get("ret_1mo"))
+        ret_3mo = to_num(mom.get("ret_3mo"))
+        ret_6mo = to_num(mom.get("ret_6mo"))
+        momentum_score = to_num(mom.get("momentum_score"))
+        trailing_vol = to_num(mom.get("trailing_vol"))
 
         def to_lcr(v):
-            return float(v) / 1e12 if (v is not None and pd.notna(v)) else None
+            return float(v) / 1e12 if pd.notna(v) else None
 
         def to_tcr(v):
-            return float(v) / 1e11 if (v is not None and pd.notna(v)) else None
+            return float(v) / 1e11 if pd.notna(v) else None
 
         rows.append({
-            "Ticker":             base,
-            "YF Ticker":          t,
-            "Sector":             sec,
-            "Price (Rs)":         price,
-            COL_MC:               to_lcr(mc),
-            "Mkt Cap Raw":        mc,
-            "P/E":                pe,
-            "Fwd P/E":            fwd_pe,
-            "PEG":                peg,
-            "PEG Method":         fd.get("peg_method", "—"),
-            "Earn Traj":          earn_traj,
-            "52W Pos%":           to_num(pos52),
-            "ROIC%":              roic,
-            "ROE%":               roe,
-            "Int Coverage":       ic,
-            "Op Margin%":         om,
-            "Debt/Eq":            de,
-            "Quality Score":      to_num(q_score) if q_score is not None else None,
-            "Momentum Score":     mom_score,
-            "Ret 1Mo%":           ret_1mo,
-            "Ret 3Mo%":           ret_3mo,
-            "Ret 6Mo%":           ret_6mo,
-            "Trailing Vol%":      t_vol,
-            "Eligible":           True,
-            "Data Sources":       fd.get("data_src", "Yahoo"),
-            COL_RQ1:              to_tcr(rq1),
-            COL_RQ2:              to_tcr(rq2),
-            COL_RQ3:              to_tcr(rq3),
-            COL_RQ4:              to_tcr(rq4),
-            "Rev Growth% (CAGR)": to_num(growth),
+            "Ticker": base,
+            "YF Ticker": t,
+            "Sector": sec,
+            "Price (Rs)": price,
+            COL_MC: to_lcr(mc),
+            "Mkt Cap Raw": mc,
+            "P/E": pe,
+            "Fwd P/E": fwd_pe,
+            "PEG": peg,
+            "PEG Method": fd.get("peg_method", "—"),
+            "Earn Traj": earn_traj,
+            "52W Pos%": to_num(pos52),
+            "ROIC%": roic,
+            "ROE%": roe,
+            "Int Coverage": ic,
+            "Op Margin%": op_margin,
+            "Debt/Eq": debt_equity,
+            "Quality Score": to_num(quality_score),
+            "Momentum Score": momentum_score,
+            "Skip Mo": to_num(mom.get("skip_month_raw")),
+            "52W Prox": to_num(mom.get("hi52_proximity")),
+            "vs MA200": to_num(mom.get("vs_ma200")),
+            "Rel Str Nifty": to_num(mom.get("rel_strength_nifty")),
+            "Ret 1Mo%": ret_1mo,
+            "Ret 3Mo%": ret_3mo,
+            "Ret 6Mo%": ret_6mo,
+            "Trailing Vol%": trailing_vol,
+            "Eligible": True,
+            "Data Sources": fd.get("data_src", "Yahoo"),
+            COL_RQ1: to_tcr(rq1),
+            COL_RQ2: to_tcr(rq2),
+            COL_RQ3: to_tcr(rq3),
+            COL_RQ4: to_tcr(rq4),
+            "Rev Growth% (CAGR)": growth,
+            "EV/EBITDA": to_num(fd.get("ev_ebitda")),
+            "FCF Yield%": to_num(fcf_yield),
+            "EV/Sales": to_num(fd.get("ev_sales")),
+            "Div Yield%": to_num(fd.get("div_yield")),
+            "Piotroski F": to_num(piotroski_f),
+            "Sloan Ratio": to_num(sloan_ratio),
+            "FCF/NI Ratio": to_num(fcf_ni_ratio),
         })
 
     scr = pd.DataFrame(rows)
@@ -1366,18 +2022,29 @@ def build_screener_table(universe_df, yf_fundamentals, momentum_map):
         "Price (Rs)", COL_MC, "P/E", "Fwd P/E", "PEG", "52W Pos%",
         "ROIC%", "ROE%", "Int Coverage", "Op Margin%", "Debt/Eq",
         "Quality Score", "Earn Traj", "Momentum Score",
+        "Skip Mo", "52W Prox", "vs MA200", "Rel Str Nifty",
         "Ret 1Mo%", "Ret 3Mo%", "Ret 6Mo%", "Trailing Vol%",
         "MC% of Index", COL_RQ1, COL_RQ2, COL_RQ3, COL_RQ4,
         "Rev Growth% (CAGR)",
+        "EV/EBITDA", "FCF Yield%", "EV/Sales", "Div Yield%",
+        "Piotroski F", "Sloan Ratio", "FCF/NI Ratio",
     ]
     for c in num_cols:
         if c in scr.columns:
             scr[c] = to_num(scr[c])
 
     scr = compute_rank_by_sector(scr)
-    if "Rank" not in scr.columns:
-        scr["Rank"] = pd.NA
-    scr = compute_conviction_scores(scr)
+    sector_medians = scr[scr["P/E"] > 0].groupby("Sector")["P/E"].median()
+    scr["P/E vs Sector Med"] = (
+        scr["P/E"] / scr["Sector"].map(sector_medians)
+    ).where((scr["P/E"] > 0) & scr["Sector"].map(sector_medians).notna())
+    scr = compute_conviction_scores_elite(scr)
+    scr = compute_cross_sectional_scores(scr)
+    scr["Overall Score"] = scr[
+        ["Score", "CS Score", "Conviction Score"]
+    ].apply(pd.to_numeric, errors="coerce").replace(
+        [np.inf, -np.inf], np.nan
+    ).mean(axis=1, skipna=True)
     return scr
 
 # ─── KPI panel ────────────────────────────────────────────────────────────────
@@ -1434,7 +2101,7 @@ def render_sector_kpi_panel(scr, sector_sel, index_label):
                 unsafe_allow_html=True)
     c5.markdown(_kpi("Median Quality",
                      "{:.0f}/100".format(med_qual) if pd.notna(med_qual) else "N/A",
-                     "ROIC+IntCov+Margin", "#4ade80"),
+                     "profitability, Piotroski, accruals", "#4ade80"),
                 unsafe_allow_html=True)
     c6.markdown(_kpi("Median PEG",
                      "{:.2f}".format(med_peg) if pd.notna(med_peg) else "N/A",
@@ -1487,7 +2154,8 @@ def render_screener_ui(scr, index_label):
     sector_sel = f1.selectbox("Sector", ["All Sectors"] + all_sectors,
                               key=index_label + "_sec")
     sort_by    = f2.selectbox("Sort by", [
-        "Sector then Rank", "Score high to low", "Conviction high to low",
+        "Overall Score high to low", "Sector then Rank", "Score high to low",
+        "CS Score high to low", "Conviction high to low",
         "MC% of Index high to low", "Price low to high", "Price high to low",
         "Mkt Cap high to low", "PE low to high", "Fwd PE low to high",
         "PEG low to high", "Quality Score high", "ROIC high to low",
@@ -1517,8 +2185,10 @@ def render_screener_ui(scr, index_label):
     filt = filt[(filt["Quality Score"].isna()) | (filt["Quality Score"] >= qual_min)]
 
     sort_map = {
+        "Overall Score high to low": (["Overall Score"],    [False]),
         "Sector then Rank":         (["Sector", "Rank"],        [True,  True]),
         "Score high to low":        (["Score"],                 [False]),
+        "CS Score high to low":     (["CS Score"],              [False]),
         "Conviction high to low":   (["Conviction Score"],      [False]),
         "MC% of Index high to low": (["MC% of Index"],          [False]),
         "Price low to high":        (["Price (Rs)"],            [True]),
@@ -1550,9 +2220,12 @@ def render_screener_ui(scr, index_label):
     round_cols = [
         "P/E", "Fwd P/E", "PEG", "Earn Traj", "52W Pos%",
         "ROIC%", "ROE%", "Int Coverage", "Op Margin%", "Debt/Eq",
-        "Quality Score", "Momentum Score",
+        "Quality Score", "Momentum Score", "Skip Mo", "52W Prox",
+        "vs MA200", "Rel Str Nifty",
         "Ret 1Mo%", "Ret 3Mo%", "Ret 6Mo%", "Trailing Vol%",
-        "Score", "Conviction Score", "Rev Growth% (CAGR)",
+        "Score", "CS Score", "Conviction Score", "Overall Score",
+        "Piotroski F", "Sloan Ratio", "EV/EBITDA", "FCF Yield%",
+        "EV/Sales", "Div Yield%", "Rev Growth% (CAGR)",
         "MC% of Index", "Price (Rs)", COL_MC,
         COL_RQ1, COL_RQ2, COL_RQ3, COL_RQ4,
     ]
@@ -1563,7 +2236,8 @@ def render_screener_ui(scr, index_label):
     disp["Quality Flag"] = disp.apply(
         lambda r: quality_flag(
             r.get("ROIC%"), r.get("ROE%"),
-            r.get("Int Coverage"), r.get("Op Margin%"), r.get("Debt/Eq"),
+            r.get("Int Coverage"), r.get("Op Margin%"),
+            sloan_ratio=r.get("Sloan Ratio"),
             sector=r.get("Sector"),
         ), axis=1)
     disp["Rank"] = disp["Rank"].apply(
@@ -1573,9 +2247,11 @@ def render_screener_ui(scr, index_label):
         "Ticker", "Sector", "Price (Rs)", "52W Pos%", COL_MC, "MC% of Index",
         "P/E", "Fwd P/E", "PEG", "PEG Method", "Earn Traj",
         "ROIC%", "ROE%", "Int Coverage", "Op Margin%", "Debt/Eq",
-        "Quality Score", "Quality Flag",
-        "Momentum Score", "Ret 1Mo%", "Ret 3Mo%", "Ret 6Mo%", "Trailing Vol%",
-        "Score", "Conviction Score", "Rank",
+        "Quality Score", "Quality Flag", "Piotroski F", "Sloan Ratio",
+        "EV/EBITDA", "FCF Yield%", "EV/Sales", "Div Yield%",
+        "Momentum Score", "Skip Mo", "52W Prox", "vs MA200", "Rel Str Nifty",
+        "Ret 1Mo%", "Ret 3Mo%", "Ret 6Mo%", "Trailing Vol%",
+        "Score", "CS Score", "Conviction Score", "Overall Score", "Rank",
         COL_RQ1, COL_RQ2, COL_RQ3, COL_RQ4, "Rev Growth% (CAGR)",
         "Data Sources",
     ]
@@ -1601,10 +2277,12 @@ Only computed when EPS growth ≥ 5%. Source: Yahoo direct or calculated from EP
 
 **MC% of Index:** This stock's market cap as % of total index market cap.
 
-**Score:** Sector-adaptive weights — select a specific sector to see active weights in the analysis panel above.
+**Score:** Elite sector-relative score combining valuation, quality, PEG, and earnings trajectory. Momentum is shown for context but has 0% weight after a 15-year backtest found no consistent edge.
 
 **ROIC%:** True Return on Invested Capital = NOPAT / (Equity + Debt − Cash).
 For Financials (banks/NBFCs), ROE is used instead and Op Margin is excluded from Quality Score.
+
+**Overall Score:** Mean of Score, CS Score, and Conviction Score. **Piotroski F** is a 0–9 fundamental-health checklist; **Sloan Ratio** measures accruals.
 
 **Rev Growth% (CAGR):** 3-period CAGR across 4 quarters — removes seasonal distortion.
 
@@ -1618,7 +2296,7 @@ def render_reference_guide():
     st.markdown("## Reference Sheet — How Every Metric Works")
     st.caption(
         "Formulas, numeric examples, scoring logic, benchmarks, and a full column glossary. "
-        "v10.2 — dual-source (yfinance + Google Finance), sector-adaptive weights, true ROIC."
+        "Elite scoring — dual-source (yfinance + Google Finance), statement-derived quality inputs."
     )
 
     tab_over, tab_val, tab_qual, tab_peg, tab_etraj, tab_mom, tab_score, tab_gloss, tab_examples, tab_gaps = st.tabs([
@@ -1629,14 +2307,14 @@ def render_reference_guide():
     with tab_over:
         st.markdown("""
 ### What this screener does
-This dashboard ranks stocks using five factors:
+This dashboard ranks stocks using four scored factors:
 1. **Valuation** — how cheap or expensive a stock is relative to its earnings and growth.
 2. **Quality** — how profitable and conservatively financed the business is.
 3. **PEG** — price/earnings relative to expected earnings growth.
 4. **Earnings Trajectory** — whether forward earnings are expected to rise or fall.
-5. **Momentum** — whether the stock price is trending up, adjusted for volatility.
 
 Every stock is scored **within its sector**, because a bank and a tech company should not be compared with the same P/E yardstick.
+Momentum metrics remain visible for context but have 0% weight: a 15-year price-factor backtest found approximately zero information coefficient.
 
 ### Key jargon
 - **Market cap (Mkt Cap)** — total value of all outstanding shares.
@@ -1682,8 +2360,10 @@ Every stock is scored **within its sector**, because a bank and a tech company s
 | **Int Coverage** | EBIT / Interest Expense. | Ability to pay interest on debt. >3x is generally safe. |
 | **Op Margin%** | Operating Income / Revenue × 100. | Profit per rupee of sales before interest and taxes. Higher = pricing power. |
 | **Debt/Eq** | Total Debt / Shareholders' Equity. | Leverage check. Very high means heavy reliance on debt. |
-| **Quality Score** | Composite 0–100 of profitability, interest coverage, and operating margin. | One-number summary of fundamental health. |
-| **Quality Flag** | Labels showing which thresholds a stock failed. | Pass = all thresholds met; otherwise shows ROIC<8%, IntCov<3x, Margin<5%, etc. |
+| **Piotroski F** | 0–9 checklist of profitability, cash flow, leverage, liquidity, dilution, margin, and growth signals. | Higher indicates stronger fundamental trends. |
+| **Sloan Ratio** | (Net income − operating cash flow) / average total assets. | Lower accruals generally indicate higher earnings quality. |
+| **Quality Score** | Composite 0–100 of profitability, interest coverage, gross margin, Piotroski F, and Sloan Ratio. | One-number summary of fundamental health. |
+| **Quality Flag** | Labels for sector-adjusted quality thresholds and high accruals. | Pass = no threshold flags. |
 
 ### ROIC benchmarks
 | ROIC | Assessment |
@@ -1744,13 +2424,9 @@ Every stock is scored **within its sector**, because a bank and a tech company s
 | **Ret 6Mo%** | Price return over the last ~6 months. | Longer-term trend. |
 | **Trailing Vol%** | Annualised standard deviation of daily returns. | Measures how much the price jumps around. |
 | **52W Pos%** | `(Current Price − 52W Low) / (52W High − 52W Low) × 100`. | 0% = 52-week low; 100% = 52-week high. |
-| **Momentum Score** | `(6-month return − 1-month return) / Trailing Volatility` | Risk-adjusted trend strength; higher = more durable trend. |
+| **Momentum Score** | Weighted composite of Skip Mo (40%), 52W Prox (25%), vs MA200 (20%), and Nifty relative strength (15%), renormalized over available inputs. | Informational price-trend summary; 0% weight in Score. |
 
-### Why momentum matters in stock screening
-- **Price follows fundamentals, but with a lag.** Momentum captures which stocks the market is already rewarding.
-- **Avoids value traps.** A cheap stock can stay cheap for years; positive momentum shows buyers are stepping in.
-- **Risk-adjusted view.** Dividing return by volatility tells you whether a stock is trending smoothly or making lottery-like spikes.
-- **Best combined with quality/valuation.** High momentum + reasonable valuation + strong quality = higher-conviction idea.
+Momentum is retained as an informational column only. It has **0% scoring weight** because the 15-year price-factor backtest found approximately zero information coefficient; returns and volatility can still help readers inspect recent price behavior.
 """)
 
     with tab_score:
@@ -1758,28 +2434,29 @@ Every stock is scored **within its sector**, because a bank and a tech company s
 ### Scoring & Rank
 | Column | Definition | Why it matters |
 |---|---|---|
-| **Score** | Sector-relative composite 0–100. Blend of Valuation, Quality, PEG, Earn Traj, Momentum using sector-adaptive weights. | Main ranking signal. |
-| **Overall Score** | Same as **Score**; shown for consistency with the S&P 500 dashboard. | Main ranking signal. |
+| **Score** | Sector-relative 0–100 composite of Valuation, Quality, PEG, and Earn Traj, with sector-specific weights. Momentum weight is 0%. | Main within-sector ranking signal. |
+| **CS Score** | Cross-sectional composite of valuation, quality, PEG, and earnings trajectory. | Helps compare candidates across sectors. |
+| **Conviction Score** | Score adjusted for factor completeness, signal agreement, Piotroski F, and Sloan Ratio. | Higher indicates a more complete, consistent signal. |
+| **Overall Score** | Mean of Score, CS Score, and Conviction Score. | Combined ranking signal. |
 | **Rank** | Position within the stock's sector after sorting by Score descending. | 1 = best in sector. |
-| **Conviction Score** | Adjusted confidence in the Score. Penalises missing data and mixed signals, then rescaled 0–100. | Higher = more reliable ranking. |
 | **MC% of Index** | Market-cap weight in the Nifty 50/500 index. | Shows index influence. |
 
 ### Sector-adaptive weights
 Every sector has its own factor weights because some signals are more predictive than others.
 
-| Sector | Val | Quality | PEG | Earn | Mom |
+| Sector | Valuation | Quality | PEG | Earn Traj | Momentum |
 |---|---|---|---|---|---|
-| Information Technology | 20% | 25% | 25% | 15% | 15% |
-| Consumer Discretionary | 20% | 20% | 22% | 18% | 20% |
-| Communication Services | 22% | 23% | 22% | 18% | 15% |
-| Health Care | 25% | 30% | 18% | 15% | 12% |
-| Industrials | 25% | 28% | 18% | 17% | 12% |
-| Consumer Staples | 28% | 32% | 10% | 15% | 15% |
-| Financials | 30% | 25% | 18% | 17% | 10% |
-| Energy / Oil, Gas & Consumable Fuels | 30% | 18% | 12% | 15% | 25% |
-| Materials | 28% | 20% | 12% | 15% | 25% |
-| Real Estate | 30% | 18% | 10% | 22% | 20% |
-| Utilities | 38% | 27% | 5% | 15% | 15% |
+| Information Technology | 24% | 29% | 29% | 18% | 0% |
+| Consumer Discretionary | 25% | 25% | 28% | 22% | 0% |
+| Communication Services | 26% | 27% | 26% | 21% | 0% |
+| Health Care | 28% | 35% | 20% | 17% | 0% |
+| Industrials | 28% | 33% | 20% | 19% | 0% |
+| Consumer Staples | 33% | 37% | 12% | 18% | 0% |
+| Financials | 33% | 28% | 20% | 19% | 0% |
+| Energy | 40% | 24% | 16% | 20% | 0% |
+| Materials | 37% | 27% | 16% | 20% | 0% |
+| Real Estate | 39% | 22% | 12% | 27% | 0% |
+| Utilities | 44% | 32% | 6% | 18% | 0% |
 
 ### Missing factor penalty
 | Missing factors | Score multiplier |
@@ -1800,7 +2477,9 @@ Every sector has its own factor weights because some signals are more predictive
 | **Price (Rs)** | Latest closing price in Indian Rupees. | |
 | **Mkt Cap (LCr)** | Market cap in lakh crore (LCr). | 1 LCr = ₹100,000 crore. |
 | **MC% of Index** | Stock weight in the Nifty 50/500 index. | Sum across all stocks = 100%. |
-| **Overall Score / Score** | Composite 0–100 sector-relative score. | Higher = better combined ranking. |
+| **Score** | Sector-relative composite of valuation, quality, PEG, and Earn Traj. | Higher = stronger within-sector ranking. |
+| **CS Score** | Cross-sectional composite of valuation, quality, PEG, and Earn Traj. | Enables comparison across sectors. |
+| **Overall Score** | Mean of Score, CS Score, and Conviction Score. | Combined score across the three views. |
 | **P/E** | Trailing price-to-earnings. | Lower can be cheaper; compare within sector. |
 | **P/E vs Sector Med** | Stock P/E ÷ sector median P/E. | <1 cheaper than peers; >1 pricier. |
 | **Fwd P/E** | Forward price-to-earnings. | Based on estimated future earnings. |
@@ -1812,9 +2491,19 @@ Every sector has its own factor weights because some signals are more predictive
 | **Int Coverage** | EBIT / interest expense. | Debt safety; >3x preferred. |
 | **Op Margin%** | Operating profit margin. | Pricing power; >5% target (ex-Financials). |
 | **Debt/Eq** | Debt-to-equity ratio. | Lower is generally safer. |
-| **Quality Score** | Composite 0–100 quality score. | Higher = stronger fundamentals. |
+| **Quality Score** | Composite 0–100 profitability, coverage, gross-margin, Piotroski, and accrual score. | Higher = stronger fundamentals. |
 | **Quality Flag** | Threshold failure labels. | Pass = all good. |
-| **Momentum Score** | Risk-adjusted momentum. | Higher = stronger trend. |
+| **Piotroski F** | 0–9 fundamental-health checklist. | Higher = more positive accounting signals. |
+| **Sloan Ratio** | Net income less operating cash flow divided by average assets. | Lower generally indicates fewer accruals. |
+| **EV/EBITDA** | Enterprise value / EBITDA. | Lower is generally cheaper. |
+| **FCF Yield%** | Free cash flow / market capitalization. | Higher is generally cheaper. |
+| **EV/Sales** | Enterprise value / revenue. | Lower is generally cheaper. |
+| **Div Yield%** | Dividend yield from Yahoo Finance. | Cash distribution context. |
+| **Momentum Score** | Weighted composite of Skip Mo, 52W Prox, vs MA200, and relative strength vs the Nifty benchmark. | Informational only; 0% score weight. |
+| **Skip Mo** | Volatility-adjusted 6-month return less 1-month return, scaled to [−1, 1]. | Informational price trend component. |
+| **52W Prox** | Scaled distance from the 52-week high. | Informational price trend component. |
+| **vs MA200** | Scaled distance from the 200-day moving average (50-day fallback). | Informational price trend component. |
+| **Rel Str Nifty** | 3-month stock return relative to the Nifty benchmark. | Informational price trend component. |
 | **Ret 1Mo%** | ~1-month price return. | Short-term trend. |
 | **Ret 3Mo%** | ~3-month price return. | Medium-term trend. |
 | **Ret 6Mo%** | ~6-month price return. | Longer-term trend. |
