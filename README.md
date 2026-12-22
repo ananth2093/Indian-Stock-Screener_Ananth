@@ -23,35 +23,41 @@ are unavailable.
 - **Quality Score:** profitability and financial-health inputs such as ROIC
   (or ROE for Financials), interest coverage, margins, Piotroski F, and Sloan
   Ratio.
-- **Score and Rank:** sector-weighted Valuation, Quality, PEG, and Earn Traj.
-- **CS Score:** cross-sectional score from valuation, Quality, PEG, and Earn
-  Traj.
-- **Conviction Score:** incorporates input completeness, signal agreement, and
-  accounting-risk flags.
+- **Score and Rank:** sector-weighted Valuation, Quality, PEG, Earn Traj, and
+  Momentum.
+- **CS Score:** cross-sectional score from valuation, Quality, PEG, Earn
+  Traj, and Momentum.
+- **Conviction Score:** incorporates completeness and signal agreement across
+  the scored factors, plus accounting-risk flags.
 - **Overall Score:** mean of `Score`, `CS Score`, and `Conviction Score`.
-- `Momentum Score` remains visible for context but has 0% weight in the
-  weighted score.
+- `Momentum Score` contributes to the India scoring formula with
+  sector-specific weights.
 
-The India scoring formula was rolled out on **2026-12-21**. Momentum was
-removed from the weighted score (while remaining an informational column)
-following a 15-year price-factor study with near-zero information coefficient
-(IC ≈ 0). That evidence is from the U.S. study; the monthly India backtest is
-provided to measure the India universe separately as data accumulates.
+On **2026-12-21**, India restored a positive Momentum weight based on its own
+15-year Nifty 500 backtest: Momentum Score had an information coefficient (IC)
+of **0.026** with **t=2.5** at 1 month, and **0.050** at 3 months. The result
+is subject to survivorship bias because the backtest uses current Nifty 500
+constituents and may omit companies removed from the index or delisted.
+
+The India/US formula difference is deliberate and evidence-based as of
+**2026-12-21**: India weights Momentum using the India-specific signal above,
+while the U.S. screener keeps Momentum at 0% after its 15-year backtest found
+near-zero IC (0.002).
 
 | Sector | Valuation | Quality | PEG | Earn Traj | Momentum |
 |---|---:|---:|---:|---:|---:|
-| Information Technology | 24% | 29% | 29% | 18% | 0% |
-| Consumer Discretionary | 25% | 25% | 28% | 22% | 0% |
-| Communication Services | 26% | 27% | 26% | 21% | 0% |
-| Health Care | 28% | 35% | 20% | 17% | 0% |
-| Industrials | 28% | 33% | 20% | 19% | 0% |
-| Consumer Staples | 33% | 37% | 12% | 18% | 0% |
-| Financials | 33% | 28% | 20% | 19% | 0% |
-| Energy | 40% | 24% | 16% | 20% | 0% |
-| Materials | 37% | 27% | 16% | 20% | 0% |
-| Real Estate | 39% | 22% | 12% | 27% | 0% |
-| Utilities | 44% | 32% | 6% | 18% | 0% |
-| Default | 29% | 29% | 24% | 18% | 0% |
+| Information Technology | 20% | 25% | 25% | 15% | 15% |
+| Consumer Discretionary | 20% | 20% | 22% | 18% | 20% |
+| Communication Services | 22% | 23% | 22% | 18% | 15% |
+| Health Care | 25% | 30% | 18% | 15% | 12% |
+| Industrials | 25% | 28% | 18% | 17% | 12% |
+| Consumer Staples | 28% | 32% | 10% | 15% | 15% |
+| Financials | 30% | 25% | 18% | 17% | 10% |
+| Energy | 30% | 18% | 12% | 15% | 25% |
+| Materials | 28% | 20% | 12% | 15% | 25% |
+| Real Estate | 30% | 18% | 10% | 22% | 20% |
+| Utilities | 38% | 27% | 5% | 15% | 15% |
+| Default | 25% | 25% | 20% | 15% | 15% |
 
 The formula and weights are defined in
 [`screener_app_legacy.py`](screener_app_legacy.py). Historical archive rows

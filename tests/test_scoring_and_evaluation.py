@@ -41,13 +41,13 @@ def _score(frame):
     return scored
 
 
-def test_scoring_weights_missing_inputs_and_momentum_independence():
+def test_scoring_weights_missing_inputs_and_momentum_inclusion():
     for weights in (
         *screener.SECTOR_FACTOR_WEIGHTS.values(),
         screener.DEFAULT_FACTOR_WEIGHTS,
     ):
         assert sum(weights.values()) == pytest.approx(1.0)
-        assert weights["momentum"] == 0
+        assert weights["momentum"] > 0
 
     frame = _scoring_input()
     scored = _score(frame.drop(columns=["Momentum Score"]))
@@ -61,12 +61,14 @@ def test_scoring_weights_missing_inputs_and_momentum_independence():
         equal_nan=True,
     )
 
-    baseline = _score(frame.drop(columns=["Momentum Score"]))
+    baseline = _score(frame)
     changed = frame.copy()
-    changed["Momentum Score"] = np.linspace(1000, -1000, len(frame))
+    changed["Momentum Score"] = np.linspace(1, -1, len(frame))
     changed = _score(changed)
-    for column in ("Score", "CS Score", "Conviction Score", "Overall Score"):
-        np.testing.assert_allclose(baseline[column], changed[column], equal_nan=True)
+    assert any(
+        not np.allclose(baseline[column], changed[column], equal_nan=True)
+        for column in ("Score", "CS Score", "Conviction Score", "Overall Score")
+    )
 
 
 def test_evaluation_handles_infinities_and_synthetic_prices():

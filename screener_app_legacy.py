@@ -44,54 +44,54 @@ CAGR_EXPONENT = 4.0 / 3.0
 # ── Sector-adaptive weights ───────────────────────────────────────────────────
 SECTOR_FACTOR_WEIGHTS = {
     "Information Technology": {
-        "valuation": 0.24, "quality": 0.29, "peg": 0.29,
-        "earn_traj": 0.18, "momentum": 0.00,
+        "valuation": 0.20, "quality": 0.25, "peg": 0.25,
+        "earn_traj": 0.15, "momentum": 0.15,
     },
     "Consumer Discretionary": {
-        "valuation": 0.25, "quality": 0.25, "peg": 0.28,
-        "earn_traj": 0.22, "momentum": 0.00,
+        "valuation": 0.20, "quality": 0.20, "peg": 0.22,
+        "earn_traj": 0.18, "momentum": 0.20,
     },
     "Communication Services": {
-        "valuation": 0.26, "quality": 0.27, "peg": 0.26,
-        "earn_traj": 0.21, "momentum": 0.00,
+        "valuation": 0.22, "quality": 0.23, "peg": 0.22,
+        "earn_traj": 0.18, "momentum": 0.15,
     },
     "Health Care": {
-        "valuation": 0.28, "quality": 0.35, "peg": 0.20,
-        "earn_traj": 0.17, "momentum": 0.00,
+        "valuation": 0.25, "quality": 0.30, "peg": 0.18,
+        "earn_traj": 0.15, "momentum": 0.12,
     },
     "Industrials": {
-        "valuation": 0.28, "quality": 0.33, "peg": 0.20,
-        "earn_traj": 0.19, "momentum": 0.00,
+        "valuation": 0.25, "quality": 0.28, "peg": 0.18,
+        "earn_traj": 0.17, "momentum": 0.12,
     },
     "Consumer Staples": {
-        "valuation": 0.33, "quality": 0.37, "peg": 0.12,
-        "earn_traj": 0.18, "momentum": 0.00,
+        "valuation": 0.28, "quality": 0.32, "peg": 0.10,
+        "earn_traj": 0.15, "momentum": 0.15,
     },
     "Financials": {
-        "valuation": 0.33, "quality": 0.28, "peg": 0.20,
-        "earn_traj": 0.19, "momentum": 0.00,
+        "valuation": 0.30, "quality": 0.25, "peg": 0.18,
+        "earn_traj": 0.17, "momentum": 0.10,
     },
     "Energy": {
-        "valuation": 0.40, "quality": 0.24, "peg": 0.16,
-        "earn_traj": 0.20, "momentum": 0.00,
+        "valuation": 0.30, "quality": 0.18, "peg": 0.12,
+        "earn_traj": 0.15, "momentum": 0.25,
     },
     "Materials": {
-        "valuation": 0.37, "quality": 0.27, "peg": 0.16,
-        "earn_traj": 0.20, "momentum": 0.00,
+        "valuation": 0.28, "quality": 0.20, "peg": 0.12,
+        "earn_traj": 0.15, "momentum": 0.25,
     },
     "Real Estate": {
-        "valuation": 0.39, "quality": 0.22, "peg": 0.12,
-        "earn_traj": 0.27, "momentum": 0.00,
+        "valuation": 0.30, "quality": 0.18, "peg": 0.10,
+        "earn_traj": 0.22, "momentum": 0.20,
     },
     "Utilities": {
-        "valuation": 0.44, "quality": 0.32, "peg": 0.06,
-        "earn_traj": 0.18, "momentum": 0.00,
+        "valuation": 0.38, "quality": 0.27, "peg": 0.05,
+        "earn_traj": 0.15, "momentum": 0.15,
     },
 }
 
 DEFAULT_FACTOR_WEIGHTS = {
-    "valuation": 0.29, "quality": 0.29, "peg": 0.24,
-    "earn_traj": 0.18, "momentum": 0.00,
+    "valuation": 0.25, "quality": 0.25, "peg": 0.20,
+    "earn_traj": 0.15, "momentum": 0.15,
 }
 
 ROE_PRIMARY_SECTORS = {"Financials"}
@@ -1721,7 +1721,7 @@ def compute_rank_by_sector(scr):
         scr["Eligible"] = True
     for column in (
         "P/E", "Fwd P/E", "PEG", "Quality Score", "Earn Traj",
-        "FCF Yield%", "EV/EBITDA",
+        "FCF Yield%", "EV/EBITDA", "Momentum Score",
     ):
         if column not in scr:
             scr[column] = np.nan
@@ -1739,6 +1739,9 @@ def compute_rank_by_sector(scr):
         weights = SECTOR_FACTOR_WEIGHTS.get(sector, DEFAULT_FACTOR_WEIGHTS)
         eligible["_valuation"] = compute_valuation_subscore(eligible)
         eligible["_peg"] = elite_factor_score(eligible["PEG"], ascending=True)
+        eligible["_s_mom"] = elite_factor_score(
+            eligible["Momentum Score"], ascending=False
+        )
         eligible["_earn_traj"] = elite_factor_score(
             eligible["Earn Traj"], ascending=False
         )
@@ -1754,8 +1757,9 @@ def compute_rank_by_sector(scr):
             + weights["quality"] * eligible["_quality"]
             + weights["peg"] * eligible["_peg"]
             + weights["earn_traj"] * eligible["_earn_traj"]
+            + weights["momentum"] * eligible["_s_mom"]
         )
-        factors = ["P/E", "PEG", "Quality Score", "Earn Traj"]
+        factors = ["P/E", "PEG", "Quality Score", "Earn Traj", "Momentum Score"]
         raw *= eligible.apply(
             lambda row: missing_factor_penalty(row, factors), axis=1
         )
@@ -1770,7 +1774,10 @@ def compute_conviction_scores_elite(scr: pd.DataFrame) -> pd.DataFrame:
     scr = scr.copy()
     if "Sector" not in scr:
         scr["Sector"] = "Unknown"
-    for column in ("P/E", "Fwd P/E", "PEG", "Quality Score", "Earn Traj", "Score"):
+    for column in (
+        "P/E", "Fwd P/E", "PEG", "Quality Score", "Earn Traj",
+        "Momentum Score", "Score",
+    ):
         if column not in scr:
             scr[column] = np.nan
         scr[column] = to_num(scr[column])
@@ -1778,7 +1785,9 @@ def compute_conviction_scores_elite(scr: pd.DataFrame) -> pd.DataFrame:
         if column not in scr:
             scr[column] = np.nan
         scr[column] = to_num(scr[column])
-    key_factors = ["P/E", "Fwd P/E", "PEG", "Quality Score", "Earn Traj"]
+    key_factors = [
+        "P/E", "Fwd P/E", "PEG", "Quality Score", "Momentum Score", "Earn Traj"
+    ]
     scr["_completeness"] = scr[key_factors].notna().sum(axis=1) / len(key_factors)
     sector_medians = scr.groupby("Sector")["P/E"].median()
     scr["_sector_med_pe"] = scr["Sector"].map(sector_medians)
@@ -1790,6 +1799,9 @@ def compute_conviction_scores_elite(scr: pd.DataFrame) -> pd.DataFrame:
             signals.append(
                 1.0 if pe < median * 0.9 else (-1.0 if pe > median * 1.1 else 0.0)
             )
+        momentum = row.get("Momentum Score")
+        if pd.notna(momentum):
+            signals.append(float(np.clip(float(momentum), -1.0, 1.0)))
         earnings = row.get("Earn Traj")
         if pd.notna(earnings):
             signals.append(float(earnings))
@@ -1829,7 +1841,9 @@ def compute_conviction_scores_elite(scr: pd.DataFrame) -> pd.DataFrame:
 
 def compute_cross_sectional_scores(scr: pd.DataFrame) -> pd.DataFrame:
     scr = scr.copy()
-    for column in ("Fwd P/E", "P/E", "Quality Score", "PEG", "Earn Traj"):
+    for column in (
+        "Fwd P/E", "P/E", "Quality Score", "PEG", "Earn Traj", "Momentum Score"
+    ):
         if column not in scr:
             scr[column] = np.nan
         scr[column] = to_num(scr[column])
@@ -1840,6 +1854,7 @@ def compute_cross_sectional_scores(scr: pd.DataFrame) -> pd.DataFrame:
         + 0.25 * elite_factor_score(scr["Quality Score"], ascending=False)
         + 0.20 * elite_factor_score(scr["PEG"], ascending=True)
         + 0.15 * elite_factor_score(scr["Earn Traj"], ascending=False)
+        + 0.15 * elite_factor_score(scr["Momentum Score"], ascending=False)
     )
     minimum, maximum = cross_sectional.min(), cross_sectional.max()
     scr["CS Score"] = (
@@ -2277,7 +2292,7 @@ Only computed when EPS growth ≥ 5%. Source: Yahoo direct or calculated from EP
 
 **MC% of Index:** This stock's market cap as % of total index market cap.
 
-**Score:** Elite sector-relative score combining valuation, quality, PEG, and earnings trajectory. Momentum is shown for context but has 0% weight after a 15-year backtest found no consistent edge.
+**Score:** Elite sector-relative score combining valuation, quality, PEG, earnings trajectory, and Momentum. India-specific backtesting supports a positive Momentum weight.
 
 **ROIC%:** True Return on Invested Capital = NOPAT / (Equity + Debt − Cash).
 For Financials (banks/NBFCs), ROE is used instead and Op Margin is excluded from Quality Score.
@@ -2307,14 +2322,15 @@ def render_reference_guide():
     with tab_over:
         st.markdown("""
 ### What this screener does
-This dashboard ranks stocks using four scored factors:
+This dashboard ranks stocks using five scored factors:
 1. **Valuation** — how cheap or expensive a stock is relative to its earnings and growth.
 2. **Quality** — how profitable and conservatively financed the business is.
 3. **PEG** — price/earnings relative to expected earnings growth.
 4. **Earnings Trajectory** — whether forward earnings are expected to rise or fall.
+5. **Momentum** — price trend and relative strength versus the Nifty benchmark.
 
 Every stock is scored **within its sector**, because a bank and a tech company should not be compared with the same P/E yardstick.
-Momentum metrics remain visible for context but have 0% weight: a 15-year price-factor backtest found approximately zero information coefficient.
+India's 15-year Nifty 500 backtest found a Momentum Score IC of 0.026 (t=2.5) at 1 month and 0.050 at 3 months. Momentum therefore has a positive sector-specific weight in India; results are subject to survivorship bias because the test uses current constituents.
 
 ### Key jargon
 - **Market cap (Mkt Cap)** — total value of all outstanding shares.
@@ -2424,9 +2440,9 @@ Momentum metrics remain visible for context but have 0% weight: a 15-year price-
 | **Ret 6Mo%** | Price return over the last ~6 months. | Longer-term trend. |
 | **Trailing Vol%** | Annualised standard deviation of daily returns. | Measures how much the price jumps around. |
 | **52W Pos%** | `(Current Price − 52W Low) / (52W High − 52W Low) × 100`. | 0% = 52-week low; 100% = 52-week high. |
-| **Momentum Score** | Weighted composite of Skip Mo (40%), 52W Prox (25%), vs MA200 (20%), and Nifty relative strength (15%), renormalized over available inputs. | Informational price-trend summary; 0% weight in Score. |
+| **Momentum Score** | Weighted composite of Skip Mo (40%), 52W Prox (25%), vs MA200 (20%), and Nifty relative strength (15%), renormalized over available inputs. | Price-trend signal with a positive, sector-specific weight in Score. |
 
-Momentum is retained as an informational column only. It has **0% scoring weight** because the 15-year price-factor backtest found approximately zero information coefficient; returns and volatility can still help readers inspect recent price behavior.
+Momentum is part of India's Score, CS Score, and Conviction Score. The India/US formula difference is deliberate and evidence-based: India-specific backtesting found signal, while the U.S. backtest found near-zero IC.
 """)
 
     with tab_score:
@@ -2434,29 +2450,30 @@ Momentum is retained as an informational column only. It has **0% scoring weight
 ### Scoring & Rank
 | Column | Definition | Why it matters |
 |---|---|---|
-| **Score** | Sector-relative 0–100 composite of Valuation, Quality, PEG, and Earn Traj, with sector-specific weights. Momentum weight is 0%. | Main within-sector ranking signal. |
-| **CS Score** | Cross-sectional composite of valuation, quality, PEG, and earnings trajectory. | Helps compare candidates across sectors. |
-| **Conviction Score** | Score adjusted for factor completeness, signal agreement, Piotroski F, and Sloan Ratio. | Higher indicates a more complete, consistent signal. |
+| **Score** | Sector-relative 0–100 composite of Valuation, Quality, PEG, Earn Traj, and Momentum, with sector-specific weights. | Main within-sector ranking signal. |
+| **CS Score** | Cross-sectional composite of valuation, quality, PEG, earnings trajectory, and Momentum. | Helps compare candidates across sectors. |
+| **Conviction Score** | Score adjusted for factor completeness, signal agreement (including Momentum), Piotroski F, and Sloan Ratio. | Higher indicates a more complete, consistent signal. |
 | **Overall Score** | Mean of Score, CS Score, and Conviction Score. | Combined ranking signal. |
 | **Rank** | Position within the stock's sector after sorting by Score descending. | 1 = best in sector. |
 | **MC% of Index** | Market-cap weight in the Nifty 50/500 index. | Shows index influence. |
 
 ### Sector-adaptive weights
-Every sector has its own factor weights because some signals are more predictive than others.
+Every sector has its own factor weights because some signals are more predictive than others. The weights reflect India-specific 15-year Nifty 500 results.
 
 | Sector | Valuation | Quality | PEG | Earn Traj | Momentum |
 |---|---|---|---|---|---|
-| Information Technology | 24% | 29% | 29% | 18% | 0% |
-| Consumer Discretionary | 25% | 25% | 28% | 22% | 0% |
-| Communication Services | 26% | 27% | 26% | 21% | 0% |
-| Health Care | 28% | 35% | 20% | 17% | 0% |
-| Industrials | 28% | 33% | 20% | 19% | 0% |
-| Consumer Staples | 33% | 37% | 12% | 18% | 0% |
-| Financials | 33% | 28% | 20% | 19% | 0% |
-| Energy | 40% | 24% | 16% | 20% | 0% |
-| Materials | 37% | 27% | 16% | 20% | 0% |
-| Real Estate | 39% | 22% | 12% | 27% | 0% |
-| Utilities | 44% | 32% | 6% | 18% | 0% |
+| Information Technology | 20% | 25% | 25% | 15% | 15% |
+| Consumer Discretionary | 20% | 20% | 22% | 18% | 20% |
+| Communication Services | 22% | 23% | 22% | 18% | 15% |
+| Health Care | 25% | 30% | 18% | 15% | 12% |
+| Industrials | 25% | 28% | 18% | 17% | 12% |
+| Consumer Staples | 28% | 32% | 10% | 15% | 15% |
+| Financials | 30% | 25% | 18% | 17% | 10% |
+| Energy | 30% | 18% | 12% | 15% | 25% |
+| Materials | 28% | 20% | 12% | 15% | 25% |
+| Real Estate | 30% | 18% | 10% | 22% | 20% |
+| Utilities | 38% | 27% | 5% | 15% | 15% |
+| Default | 25% | 25% | 20% | 15% | 15% |
 
 ### Missing factor penalty
 | Missing factors | Score multiplier |
@@ -2499,7 +2516,7 @@ Every sector has its own factor weights because some signals are more predictive
 | **FCF Yield%** | Free cash flow / market capitalization. | Higher is generally cheaper. |
 | **EV/Sales** | Enterprise value / revenue. | Lower is generally cheaper. |
 | **Div Yield%** | Dividend yield from Yahoo Finance. | Cash distribution context. |
-| **Momentum Score** | Weighted composite of Skip Mo, 52W Prox, vs MA200, and relative strength vs the Nifty benchmark. | Informational only; 0% score weight. |
+| **Momentum Score** | Weighted composite of Skip Mo, 52W Prox, vs MA200, and relative strength vs the Nifty benchmark. | Positive, sector-specific contribution to Score and CS Score. |
 | **Skip Mo** | Volatility-adjusted 6-month return less 1-month return, scaled to [−1, 1]. | Informational price trend component. |
 | **52W Prox** | Scaled distance from the 52-week high. | Informational price trend component. |
 | **vs MA200** | Scaled distance from the 200-day moving average (50-day fallback). | Informational price trend component. |
