@@ -1,0 +1,25 @@
+run_date,run_id,index,factor,horizon,top_n_return,nifty50_return,active_return,n_stocks
+2026-12-21,cccfdd83,Nifty 50,Momentum Score,1d,-0.0046845998711623595,-0.0038083665176092962,-0.0008762333535530633,20
+2026-12-21,cccfdd83,Nifty 50,Momentum Score,1w,,,,0
+2026-12-21,cccfdd83,Nifty 50,Momentum Score,1m,,,,0
+2026-12-21,cccfdd83,Nifty 50,Momentum Score,3m,,,,0
+2026-12-21,cccfdd83,Nifty 50,Momentum Score,6m,,,,0
+2026-12-21,cccfdd83,Nifty 50,Momentum Score,1y,,,,0
+2026-12-21,cccfdd83,Nifty 500,Momentum Score,1d,-0.004099059681537953,-0.0038083665176092962,-0.00029069316392865696,20
+2026-12-21,cccfdd83,Nifty 500,Momentum Score,1w,,,,0
+2026-12-21,cccfdd83,Nifty 500,Momentum Score,1m,,,,0
+2026-12-21,cccfdd83,Nifty 500,Momentum Score,3m,,,,0
+2026-12-21,cccfdd83,Nifty 500,Momentum Score,6m,,,,0
+2026-12-21,cccfdd83,Nifty 500,Momentum Score,1y,,,,0
+2026-12-22,f9e9885e,Nifty 50,Momentum Score,1d,,,,0
+2026-12-22,f9e9885e,Nifty 50,Momentum Score,1w,,,,0
+2026-12-22,f9e9885e,Nifty 50,Momentum Score,1m,,,,0
+2026-12-22,f9e9885e,Nifty 50,Momentum Score,3m,,,,0
+2026-12-22,f9e9885e,Nifty 50,Momentum Score,6m,,,,0
+2026-12-22,f9e9885e,Nifty 50,Momentum Score,1y,,,,0
+2026-12-22,f9e9885e,Nifty 500,Momentum Score,1d,,,,0
+2026-12-22,f9e9885e,Nifty 500,Momentum Score,1w,,,,0
+2026-12-22,f9e9885e,Nifty 500,Momentum Score,1m,,,,0
+2026-12-22,f9e9885e,Nifty 500,Momentum Score,3m,,,,0
+2026-12-22,f9e9885e,Nifty 500,Momentum Score,6m,,,,0
+2026-12-22,f9e9885e,Nifty 500,Momentum Score,1y,,,,0
