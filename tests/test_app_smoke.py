@@ -1,0 +1,52 @@
+from pathlib import Path
+
+import pandas as pd
+import streamlit as st
+from streamlit.testing.v1 import AppTest
+
+
+def _snapshot():
+    return pd.DataFrame({
+        "Ticker": ["ALPHA", "BETA", "GAMMA", "DELTA"],
+        "YF Ticker": ["ALPHA.NS", "BETA.NS", "GAMMA.NS", "DELTA.NS"],
+        "Sector": ["Information Technology", "Information Technology", "Health Care", "Financials"],
+        "Price (Rs)": [1000.0, 500.0, 800.0, 400.0],
+        "Mkt Cap (LCr)": [1.0, 0.5, 0.3, 0.2],
+        "Mkt Cap Raw": [1.0e12, 5.0e11, 3.0e11, 2.0e11],
+        "P/E": [20.0, 15.0, 18.0, 12.0],
+        "Fwd P/E": [18.0, 14.0, 17.0, 11.0],
+        "PEG": [1.2, 0.9, 1.1, 1.0],
+        "FCF Yield%": [4.0, 5.0, 3.0, 6.0],
+        "ROIC%": [15.0, 12.0, 14.0, 11.0],
+        "ROE%": [18.0, 16.0, 15.0, 12.0],
+        "Quality Score": [80.0, 70.0, 75.0, 65.0],
+        "Momentum Score": [0.1, 0.2, -0.1, 0.0],
+        "Score": [85.0, 74.0, 78.0, 67.0],
+        "CS Score": [82.0, 73.0, 79.0, 66.0],
+        "Conviction Score": [88.0, 75.0, 77.0, 68.0],
+        "Overall Score": [85.0, 74.0, 78.0, 67.0],
+        "Rank": [1, 2, 1, 1],
+        "Eligible": [True, True, True, True],
+        "vs MA200": [5.0, -2.0, 3.0, 1.0],
+    })
+
+
+def test_india_screener_app_tabs_render_with_synthetic_snapshots(
+    tmp_path, monkeypatch
+):
+    snapshot = _snapshot()
+    snapshot.to_parquet(tmp_path / "latest_screener_nifty50.parquet", index=False)
+    snapshot.to_parquet(tmp_path / "latest_screener_nifty500.parquet", index=False)
+    monkeypatch.setenv("SCREENER_DATA_DIR", str(tmp_path))
+    st.cache_data.clear()
+
+    app = AppTest.from_file(
+        Path(__file__).resolve().parents[1] / "app.py",
+        default_timeout=60,
+    ).run()
+
+    assert not app.exception
+    assert {
+        "Overview", "Top Picks", "Screener", "Stock Detail",
+        "Sectors", "Model & Backtest", "Guide",
+    } <= {tab.label for tab in app.tabs}

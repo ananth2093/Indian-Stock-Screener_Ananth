@@ -1242,7 +1242,7 @@ def fetch_yf_fundamentals(tickers: tuple) -> dict:
     gf_raw = {}
     if full_gf_mode:
         st.warning(
-            "⚠️ yfinance returned price for only {}/{} tickers ({:.0f}%). "
+            "yfinance returned price for only {}/{} tickers ({:.0f}%). "
             "Running full Google Finance fetch for all {} tickers...".format(
                 yf_has_price, len(tl),
                 yf_has_price / len(tl) * 100 if len(tl) > 0 else 0,
@@ -2256,7 +2256,7 @@ def render_screener_ui(scr, index_label):
         "Data Sources",
     ]
     disp_final = disp[[c for c in COLS if c in disp.columns]].copy()
-    st.dataframe(disp_final, use_container_width=True, height=620)
+    st.dataframe(disp_final, width="stretch", height=620)
 
     st.download_button(
         label="Download CSV",
@@ -2647,7 +2647,7 @@ if __name__ == "__main__":
     st.set_page_config(
         page_title="Indian Stock Screener v10.1",
         layout="wide",
-        page_icon="🇮🇳",
+        page_icon="₹",
         initial_sidebar_state="collapsed",
     )
     st.markdown(
@@ -2658,7 +2658,7 @@ if __name__ == "__main__":
         unsafe_allow_html=True,
     )
 
-    st.markdown("## 🇮🇳 Indian Stock Screener v10.1")
+    st.markdown("## India Stock Screener v10.1")
     st.caption(
         "yfinance + Google Finance fallback · Wikipedia universe · "
         "Sector-adaptive 5-factor scoring · True ROIC · INR"
