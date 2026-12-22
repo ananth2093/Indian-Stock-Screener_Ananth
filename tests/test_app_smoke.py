@@ -4,6 +4,7 @@ import pandas as pd
 import streamlit as st
 from streamlit.testing.v1 import AppTest
 
+import screener_ui
 
 def _snapshot():
     return pd.DataFrame({
@@ -38,6 +39,20 @@ def test_india_screener_app_tabs_render_with_synthetic_snapshots(
     snapshot.to_parquet(tmp_path / "latest_screener_nifty50.parquet", index=False)
     snapshot.to_parquet(tmp_path / "latest_screener_nifty500.parquet", index=False)
     monkeypatch.setenv("SCREENER_DATA_DIR", str(tmp_path))
+    monkeypatch.setattr(screener_ui, "fetch_market_pulse", lambda symbols: [])
+    monkeypatch.setattr(
+        screener_ui,
+        "_fetch_price_sparklines",
+        lambda symbols: {symbol: [10.0, 11.0, 12.0] for symbol in symbols},
+    )
+    monkeypatch.setattr(
+        screener_ui,
+        "_fetch_year_history",
+        lambda symbol: pd.DataFrame({
+            "Date": pd.date_range("2025-01-01", periods=3),
+            "Price": [10.0, 11.0, 12.0],
+        }),
+    )
     st.cache_data.clear()
 
     app = AppTest.from_file(
@@ -49,4 +64,7 @@ def test_india_screener_app_tabs_render_with_synthetic_snapshots(
     assert {
         "Overview", "Top Picks", "Screener", "Stock Detail",
         "Sectors", "Model & Backtest", "Guide",
-    } <= {tab.label for tab in app.tabs}
+    } <= {
+        tab.label.split(": ", 1)[1] if tab.label.startswith(":material/") else tab.label
+        for tab in app.tabs
+    }
