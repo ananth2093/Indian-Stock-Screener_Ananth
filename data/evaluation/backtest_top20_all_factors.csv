@@ -23,18 +23,30 @@ run_date,run_id,index,factor,horizon,top_n_return,nifty50_return,active_return,n
 2026-12-22,f9e9885e,Nifty 500,Overall Score,3m,,,,0
 2026-12-22,f9e9885e,Nifty 500,Overall Score,6m,,,,0
 2026-12-22,f9e9885e,Nifty 500,Overall Score,1y,,,,0
-2026-12-23,38f6634e,Nifty 50,Overall Score,1d,,,,0
+2026-12-23,38f6634e,Nifty 50,Overall Score,1d,-0.009687119429384905,-0.009621547025581711,-6.557240380319386e-05,20
 2026-12-23,38f6634e,Nifty 50,Overall Score,1w,,,,0
 2026-12-23,38f6634e,Nifty 50,Overall Score,1m,,,,0
 2026-12-23,38f6634e,Nifty 50,Overall Score,3m,,,,0
 2026-12-23,38f6634e,Nifty 50,Overall Score,6m,,,,0
 2026-12-23,38f6634e,Nifty 50,Overall Score,1y,,,,0
-2026-12-23,38f6634e,Nifty 500,Overall Score,1d,,,,0
+2026-12-23,38f6634e,Nifty 500,Overall Score,1d,-0.01568632698260204,-0.009621547025581711,-0.006064779957020327,20
 2026-12-23,38f6634e,Nifty 500,Overall Score,1w,,,,0
 2026-12-23,38f6634e,Nifty 500,Overall Score,1m,,,,0
 2026-12-23,38f6634e,Nifty 500,Overall Score,3m,,,,0
 2026-12-23,38f6634e,Nifty 500,Overall Score,6m,,,,0
 2026-12-23,38f6634e,Nifty 500,Overall Score,1y,,,,0
+2026-12-24,f7a9027d,Nifty 50,Overall Score,1d,,,,0
+2026-12-24,f7a9027d,Nifty 50,Overall Score,1w,,,,0
+2026-12-24,f7a9027d,Nifty 50,Overall Score,1m,,,,0
+2026-12-24,f7a9027d,Nifty 50,Overall Score,3m,,,,0
+2026-12-24,f7a9027d,Nifty 50,Overall Score,6m,,,,0
+2026-12-24,f7a9027d,Nifty 50,Overall Score,1y,,,,0
+2026-12-24,f7a9027d,Nifty 500,Overall Score,1d,,,,0
+2026-12-24,f7a9027d,Nifty 500,Overall Score,1w,,,,0
+2026-12-24,f7a9027d,Nifty 500,Overall Score,1m,,,,0
+2026-12-24,f7a9027d,Nifty 500,Overall Score,3m,,,,0
+2026-12-24,f7a9027d,Nifty 500,Overall Score,6m,,,,0
+2026-12-24,f7a9027d,Nifty 500,Overall Score,1y,,,,0
 2026-12-21,cccfdd83,Nifty 50,Score,1d,-0.0012176139553751685,-0.0038083665176092962,0.0025907525622341277,20
 2026-12-21,cccfdd83,Nifty 50,Score,1w,,,,0
 2026-12-21,cccfdd83,Nifty 50,Score,1m,,,,0
@@ -59,18 +71,30 @@ run_date,run_id,index,factor,horizon,top_n_return,nifty50_return,active_return,n
 2026-12-22,f9e9885e,Nifty 500,Score,3m,,,,0
 2026-12-22,f9e9885e,Nifty 500,Score,6m,,,,0
 2026-12-22,f9e9885e,Nifty 500,Score,1y,,,,0
-2026-12-23,38f6634e,Nifty 50,Score,1d,,,,0
+2026-12-23,38f6634e,Nifty 50,Score,1d,-0.008036715572373449,-0.009621547025581711,0.0015848314532082627,20
 2026-12-23,38f6634e,Nifty 50,Score,1w,,,,0
 2026-12-23,38f6634e,Nifty 50,Score,1m,,,,0
 2026-12-23,38f6634e,Nifty 50,Score,3m,,,,0
 2026-12-23,38f6634e,Nifty 50,Score,6m,,,,0
 2026-12-23,38f6634e,Nifty 50,Score,1y,,,,0
-2026-12-23,38f6634e,Nifty 500,Score,1d,,,,0
+2026-12-23,38f6634e,Nifty 500,Score,1d,-0.009615773553200873,-0.009621547025581711,5.773472380838154e-06,20
 2026-12-23,38f6634e,Nifty 500,Score,1w,,,,0
 2026-12-23,38f6634e,Nifty 500,Score,1m,,,,0
 2026-12-23,38f6634e,Nifty 500,Score,3m,,,,0
 2026-12-23,38f6634e,Nifty 500,Score,6m,,,,0
 2026-12-23,38f6634e,Nifty 500,Score,1y,,,,0
+2026-12-24,f7a9027d,Nifty 50,Score,1d,,,,0
+2026-12-24,f7a9027d,Nifty 50,Score,1w,,,,0
+2026-12-24,f7a9027d,Nifty 50,Score,1m,,,,0
+2026-12-24,f7a9027d,Nifty 50,Score,3m,,,,0
+2026-12-24,f7a9027d,Nifty 50,Score,6m,,,,0
+2026-12-24,f7a9027d,Nifty 50,Score,1y,,,,0
+2026-12-24,f7a9027d,Nifty 500,Score,1d,,,,0
+2026-12-24,f7a9027d,Nifty 500,Score,1w,,,,0
+2026-12-24,f7a9027d,Nifty 500,Score,1m,,,,0
+2026-12-24,f7a9027d,Nifty 500,Score,3m,,,,0
+2026-12-24,f7a9027d,Nifty 500,Score,6m,,,,0
+2026-12-24,f7a9027d,Nifty 500,Score,1y,,,,0
 2026-12-21,cccfdd83,Nifty 50,CS Score,1d,-0.002388650251509211,-0.0038083665176092962,0.0014197162661000852,20
 2026-12-21,cccfdd83,Nifty 50,CS Score,1w,,,,0
 2026-12-21,cccfdd83,Nifty 50,CS Score,1m,,,,0
@@ -95,18 +119,30 @@ run_date,run_id,index,factor,horizon,top_n_return,nifty50_return,active_return,n
 2026-12-22,f9e9885e,Nifty 500,CS Score,3m,,,,0
 2026-12-22,f9e9885e,Nifty 500,CS Score,6m,,,,0
 2026-12-22,f9e9885e,Nifty 500,CS Score,1y,,,,0
-2026-12-23,38f6634e,Nifty 50,CS Score,1d,,,,0
+2026-12-23,38f6634e,Nifty 50,CS Score,1d,-0.008854691644789664,-0.009621547025581711,0.0007668553807920475,20
 2026-12-23,38f6634e,Nifty 50,CS Score,1w,,,,0
 2026-12-23,38f6634e,Nifty 50,CS Score,1m,,,,0
 2026-12-23,38f6634e,Nifty 50,CS Score,3m,,,,0
 2026-12-23,38f6634e,Nifty 50,CS Score,6m,,,,0
 2026-12-23,38f6634e,Nifty 50,CS Score,1y,,,,0
-2026-12-23,38f6634e,Nifty 500,CS Score,1d,,,,0
+2026-12-23,38f6634e,Nifty 500,CS Score,1d,-0.00434597933671651,-0.009621547025581711,0.005275567688865201,20
 2026-12-23,38f6634e,Nifty 500,CS Score,1w,,,,0
 2026-12-23,38f6634e,Nifty 500,CS Score,1m,,,,0
 2026-12-23,38f6634e,Nifty 500,CS Score,3m,,,,0
 2026-12-23,38f6634e,Nifty 500,CS Score,6m,,,,0
 2026-12-23,38f6634e,Nifty 500,CS Score,1y,,,,0
+2026-12-24,f7a9027d,Nifty 50,CS Score,1d,,,,0
+2026-12-24,f7a9027d,Nifty 50,CS Score,1w,,,,0
+2026-12-24,f7a9027d,Nifty 50,CS Score,1m,,,,0
+2026-12-24,f7a9027d,Nifty 50,CS Score,3m,,,,0
+2026-12-24,f7a9027d,Nifty 50,CS Score,6m,,,,0
+2026-12-24,f7a9027d,Nifty 50,CS Score,1y,,,,0
+2026-12-24,f7a9027d,Nifty 500,CS Score,1d,,,,0
+2026-12-24,f7a9027d,Nifty 500,CS Score,1w,,,,0
+2026-12-24,f7a9027d,Nifty 500,CS Score,1m,,,,0
+2026-12-24,f7a9027d,Nifty 500,CS Score,3m,,,,0
+2026-12-24,f7a9027d,Nifty 500,CS Score,6m,,,,0
+2026-12-24,f7a9027d,Nifty 500,CS Score,1y,,,,0
 2026-12-21,cccfdd83,Nifty 50,Conviction Score,1d,-0.0009580844162287661,-0.0038083665176092962,0.0028502821013805303,20
 2026-12-21,cccfdd83,Nifty 50,Conviction Score,1w,,,,0
 2026-12-21,cccfdd83,Nifty 50,Conviction Score,1m,,,,0
@@ -131,18 +167,30 @@ run_date,run_id,index,factor,horizon,top_n_return,nifty50_return,active_return,n
 2026-12-22,f9e9885e,Nifty 500,Conviction Score,3m,,,,0
 2026-12-22,f9e9885e,Nifty 500,Conviction Score,6m,,,,0
 2026-12-22,f9e9885e,Nifty 500,Conviction Score,1y,,,,0
-2026-12-23,38f6634e,Nifty 50,Conviction Score,1d,,,,0
+2026-12-23,38f6634e,Nifty 50,Conviction Score,1d,-0.00979042787342409,-0.009621547025581711,-0.00016888084784237936,20
 2026-12-23,38f6634e,Nifty 50,Conviction Score,1w,,,,0
 2026-12-23,38f6634e,Nifty 50,Conviction Score,1m,,,,0
 2026-12-23,38f6634e,Nifty 50,Conviction Score,3m,,,,0
 2026-12-23,38f6634e,Nifty 50,Conviction Score,6m,,,,0
 2026-12-23,38f6634e,Nifty 50,Conviction Score,1y,,,,0
-2026-12-23,38f6634e,Nifty 500,Conviction Score,1d,,,,0
+2026-12-23,38f6634e,Nifty 500,Conviction Score,1d,-0.012871033948094728,-0.009621547025581711,-0.0032494869225130167,20
 2026-12-23,38f6634e,Nifty 500,Conviction Score,1w,,,,0
 2026-12-23,38f6634e,Nifty 500,Conviction Score,1m,,,,0
 2026-12-23,38f6634e,Nifty 500,Conviction Score,3m,,,,0
 2026-12-23,38f6634e,Nifty 500,Conviction Score,6m,,,,0
 2026-12-23,38f6634e,Nifty 500,Conviction Score,1y,,,,0
+2026-12-24,f7a9027d,Nifty 50,Conviction Score,1d,,,,0
+2026-12-24,f7a9027d,Nifty 50,Conviction Score,1w,,,,0
+2026-12-24,f7a9027d,Nifty 50,Conviction Score,1m,,,,0
+2026-12-24,f7a9027d,Nifty 50,Conviction Score,3m,,,,0
+2026-12-24,f7a9027d,Nifty 50,Conviction Score,6m,,,,0
+2026-12-24,f7a9027d,Nifty 50,Conviction Score,1y,,,,0
+2026-12-24,f7a9027d,Nifty 500,Conviction Score,1d,,,,0
+2026-12-24,f7a9027d,Nifty 500,Conviction Score,1w,,,,0
+2026-12-24,f7a9027d,Nifty 500,Conviction Score,1m,,,,0
+2026-12-24,f7a9027d,Nifty 500,Conviction Score,3m,,,,0
+2026-12-24,f7a9027d,Nifty 500,Conviction Score,6m,,,,0
+2026-12-24,f7a9027d,Nifty 500,Conviction Score,1y,,,,0
 2026-12-21,cccfdd83,Nifty 50,Quality Score,1d,-0.004735909363307633,-0.0038083665176092962,-0.0009275428456983368,20
 2026-12-21,cccfdd83,Nifty 50,Quality Score,1w,,,,0
 2026-12-21,cccfdd83,Nifty 50,Quality Score,1m,,,,0
@@ -167,18 +215,30 @@ run_date,run_id,index,factor,horizon,top_n_return,nifty50_return,active_return,n
 2026-12-22,f9e9885e,Nifty 500,Quality Score,3m,,,,0
 2026-12-22,f9e9885e,Nifty 500,Quality Score,6m,,,,0
 2026-12-22,f9e9885e,Nifty 500,Quality Score,1y,,,,0
-2026-12-23,38f6634e,Nifty 50,Quality Score,1d,,,,0
+2026-12-23,38f6634e,Nifty 50,Quality Score,1d,-0.012095632823545515,-0.009621547025581711,-0.0024740857979638035,20
 2026-12-23,38f6634e,Nifty 50,Quality Score,1w,,,,0
 2026-12-23,38f6634e,Nifty 50,Quality Score,1m,,,,0
 2026-12-23,38f6634e,Nifty 50,Quality Score,3m,,,,0
 2026-12-23,38f6634e,Nifty 50,Quality Score,6m,,,,0
 2026-12-23,38f6634e,Nifty 50,Quality Score,1y,,,,0
-2026-12-23,38f6634e,Nifty 500,Quality Score,1d,,,,0
+2026-12-23,38f6634e,Nifty 500,Quality Score,1d,-0.011142742713791653,-0.009621547025581711,-0.0015211956882099417,20
 2026-12-23,38f6634e,Nifty 500,Quality Score,1w,,,,0
 2026-12-23,38f6634e,Nifty 500,Quality Score,1m,,,,0
 2026-12-23,38f6634e,Nifty 500,Quality Score,3m,,,,0
 2026-12-23,38f6634e,Nifty 500,Quality Score,6m,,,,0
 2026-12-23,38f6634e,Nifty 500,Quality Score,1y,,,,0
+2026-12-24,f7a9027d,Nifty 50,Quality Score,1d,,,,0
+2026-12-24,f7a9027d,Nifty 50,Quality Score,1w,,,,0
+2026-12-24,f7a9027d,Nifty 50,Quality Score,1m,,,,0
+2026-12-24,f7a9027d,Nifty 50,Quality Score,3m,,,,0
+2026-12-24,f7a9027d,Nifty 50,Quality Score,6m,,,,0
+2026-12-24,f7a9027d,Nifty 50,Quality Score,1y,,,,0
+2026-12-24,f7a9027d,Nifty 500,Quality Score,1d,,,,0
+2026-12-24,f7a9027d,Nifty 500,Quality Score,1w,,,,0
+2026-12-24,f7a9027d,Nifty 500,Quality Score,1m,,,,0
+2026-12-24,f7a9027d,Nifty 500,Quality Score,3m,,,,0
+2026-12-24,f7a9027d,Nifty 500,Quality Score,6m,,,,0
+2026-12-24,f7a9027d,Nifty 500,Quality Score,1y,,,,0
 2026-12-21,cccfdd83,Nifty 50,Momentum Score,1d,-0.0046845998711623595,-0.0038083665176092962,-0.0008762333535530633,20
 2026-12-21,cccfdd83,Nifty 50,Momentum Score,1w,,,,0
 2026-12-21,cccfdd83,Nifty 50,Momentum Score,1m,,,,0
@@ -203,15 +263,27 @@ run_date,run_id,index,factor,horizon,top_n_return,nifty50_return,active_return,n
 2026-12-22,f9e9885e,Nifty 500,Momentum Score,3m,,,,0
 2026-12-22,f9e9885e,Nifty 500,Momentum Score,6m,,,,0
 2026-12-22,f9e9885e,Nifty 500,Momentum Score,1y,,,,0
-2026-12-23,38f6634e,Nifty 50,Momentum Score,1d,,,,0
+2026-12-23,38f6634e,Nifty 50,Momentum Score,1d,-0.012067469589532748,-0.009621547025581711,-0.0024459225639510366,20
 2026-12-23,38f6634e,Nifty 50,Momentum Score,1w,,,,0
 2026-12-23,38f6634e,Nifty 50,Momentum Score,1m,,,,0
 2026-12-23,38f6634e,Nifty 50,Momentum Score,3m,,,,0
 2026-12-23,38f6634e,Nifty 50,Momentum Score,6m,,,,0
 2026-12-23,38f6634e,Nifty 50,Momentum Score,1y,,,,0
-2026-12-23,38f6634e,Nifty 500,Momentum Score,1d,,,,0
+2026-12-23,38f6634e,Nifty 500,Momentum Score,1d,-0.010865304522307573,-0.009621547025581711,-0.0012437574967258617,20
 2026-12-23,38f6634e,Nifty 500,Momentum Score,1w,,,,0
 2026-12-23,38f6634e,Nifty 500,Momentum Score,1m,,,,0
 2026-12-23,38f6634e,Nifty 500,Momentum Score,3m,,,,0
 2026-12-23,38f6634e,Nifty 500,Momentum Score,6m,,,,0
 2026-12-23,38f6634e,Nifty 500,Momentum Score,1y,,,,0
+2026-12-24,f7a9027d,Nifty 50,Momentum Score,1d,,,,0
+2026-12-24,f7a9027d,Nifty 50,Momentum Score,1w,,,,0
+2026-12-24,f7a9027d,Nifty 50,Momentum Score,1m,,,,0
+2026-12-24,f7a9027d,Nifty 50,Momentum Score,3m,,,,0
+2026-12-24,f7a9027d,Nifty 50,Momentum Score,6m,,,,0
+2026-12-24,f7a9027d,Nifty 50,Momentum Score,1y,,,,0
+2026-12-24,f7a9027d,Nifty 500,Momentum Score,1d,,,,0
+2026-12-24,f7a9027d,Nifty 500,Momentum Score,1w,,,,0
+2026-12-24,f7a9027d,Nifty 500,Momentum Score,1m,,,,0
+2026-12-24,f7a9027d,Nifty 500,Momentum Score,3m,,,,0
+2026-12-24,f7a9027d,Nifty 500,Momentum Score,6m,,,,0
+2026-12-24,f7a9027d,Nifty 500,Momentum Score,1y,,,,0
